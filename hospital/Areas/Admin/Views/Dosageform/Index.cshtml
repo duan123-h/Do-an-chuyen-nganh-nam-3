@@ -1,0 +1,39 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model List<hospital.Models.Tbldosageform>
+<h3>Quản lý nhóm bệnh</h3>
+<div class="d-sm-flex flex-row d-block align-items-center">
+    <form action="" method="get" class="d-flex flex-row align-items-center">
+        <input name="search" type="text" class="form-control border-dark me-2" style="width: 250px;"
+            id="exampleFormControlInput1" placeholder="name@example.com">
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-search"></i></button>
+        <a href="/Admin/Dosageform" class="btn btn-primary ms-2"><i class="fa-solid fa-rotate-right"></i></a>
+    </form>
+    <a href="/Admin/Dosageform/Create" class="btn btn-success mx-0 my-2 ms-sm-auto text-nowrap"><i class="fa-solid fa-plus me-2"></i>Thêm</a>
+</div>
+<div class="table-responsive">
+    <table class="table " style="width: 100%;">
+        <thead class="border-bottom-2 border-dark">
+            <tr>
+                <th scope="col">Mã dạng bào chế</th>
+                <th scope="col">Tên dạng bào chế</th>
+                <th scope="col">Chức năng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th class="align-middle">@item.Dosageformid</th>
+                    <td class="align-middle">@item.Dosageformname</td>
+                    <td class="align-middle" style="min-width: 120px; width: 120px;">
+                        <a href="/Admin/Dosageform/Edit/@item.Dosageformid" class="btn btn-primary mx-1 px-2 py-1"><i class="fa-regular fa-edit fs-6"></i></a>
+                        <a href="/Admin/Dosageform/Delete/@item.Dosageformid" class="btn btn-danger mx-1 px-2 py-1"><i
+                                class="fa-regular fa-trash-can fs-6"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

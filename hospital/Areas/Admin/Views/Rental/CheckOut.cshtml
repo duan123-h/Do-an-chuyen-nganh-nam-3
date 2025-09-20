@@ -1,0 +1,69 @@
+﻿@* 
+@using System.Globalization
+@using DO_AN_WEB_THUE_SACH.Database
+@{
+    TblRentalRecord rental=ViewBag.Rental;
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model List<TblRentalDetail>
+<div class="d-flex mb-1">
+    <a href="/Admin/Rental" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">xác thực đơn cho thuê sách</h3>
+</div>
+<div class="row">
+    <div class="col-6">
+        <div class="py-1">
+            <label for="" class="fw-bold">Tên người tạo</label>
+            <input class="form-control border-primary" value="@rental.CreateUser.Name" type="text" name="Name" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Khách hàng</label>
+            <input class="form-control border-primary" value="@rental.User.Name" type="text" name="Name" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Mã Khách hàng</label>
+            <input class="form-control border-primary" value="@rental.UserId" type="text" name="Name" id="">
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="py-1">
+            <label for="" class="fw-bold">Ngày yêu cầu</label>
+            <input class="form-control border-primary" value="@rental.CreateDate?.ToString("hh:mm:ss dd/MM/yyyy")" type="text" name="Name" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Tổng Số sách</label>
+            <input class="form-control border-primary" value="@rental.TblRentalDetails.Sum(m=>m.Quantity)" type="text" name="Name" id="">
+        </div>
+    </div>
+</div>
+<form action="/Admin/Rental/CheckOut/" method="post" class="table-responsive">
+    <table class="table" style="width: 100%;">
+        <thead class="border-bottom-2 border-dark">
+            <tr>
+                <th scope="col"></th>
+                <th scope="col" style="width: 100px;min-width: 100px;">Mã sách</th>
+                <th scope="col">Tên sách</th>
+                <th scope="col">Số lượng</th>
+                <th scope="col">Gói thuê</th>
+                <th scope="col">Đơn giá</th>
+            </tr>
+        </thead>
+        <tbody>
+            <input type="hidden" value="@rental.RentalRecordId" name="RentalRecordId">
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th class="align-middle" scope="row"><input value="@item.RentalDetailId" name="RentalDetailId" type="checkbox" class="form-check-input border-primary"></th>
+                    <td class="align-middle" style="min-width: 250px;">@item.BookId</td>
+                    <td class="align-middle" style="min-width: 250px;">@item.Book.Title</td>
+                    <td class="align-middle">@item.Quantity</td>
+                    <td class="align-middle">@item.Package?.Name</td>
+                    <td class="align-middle">@item.TotalAmount?.ToString("C0", new CultureInfo("vi-VN"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="py-1 d-flex flex">
+        <button  type="submit" class="btn btn-primary ms-auto">Xác thực</button>
+    </div>
+</form> *@

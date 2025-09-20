@@ -1,0 +1,55 @@
+﻿@* 
+@using System.Globalization
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model List<DO_AN_WEB_THUE_SACH.Database.TblExtension>
+<h3>Quản lý đơn thuê sách</h3>
+<div class="d-sm-flex flex-row d-block align-items-center">
+    <form action="" method="get" class="d-flex flex-row align-items-center">
+        <input name="search" type="search" class="form-control border-dark me-2" style="width: 250px;"
+            id="exampleFormControlInput1" placeholder="id name....">
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-search"></i></button>
+        <a href="/Admin/Book" class="btn btn-primary ms-2"><i class="fa-solid fa-rotate-right"></i></a>
+    </form>
+</div>
+<div class="table-responsive">
+    <table class="table" style="width: 100%;">
+        <thead class="border-bottom-2 border-dark">
+            <tr>
+                <th scope="col">Mã yêu cầu</th>
+                <th scope="col">Người tạo yêu cầu</th>
+                <th scope="col">Ngày tạo yêu cầu</th>
+                <th scope="col">Tên sách</th>
+                <th scope="col">Gói gia hạn</th>
+                <th scope="col">Phí gia hạn</th>
+                <th >Trạng thái</th>
+                <th scope="col">Chức năng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th class="align-middle" scope="row">@item.ExtensionId</th>
+                    <td class="align-middle" style="min-width: 250px;">@item.CreateUser.Name</td>
+                    <td class="align-middle">@item.CreateDate?.ToString("dd/MM/yyyy")</td>
+                    <td class="align-middle">@item.RentalDetail?.Book.Title</td>
+                    <td class="align-middle">@item.Package?.Name</td>
+                    <td class="align-middle">@item.Fee?.ToString("C0", new CultureInfo("vi-VN"))</td>
+                    <td class="align-middle">
+                        @if(item.IsStatus==true){
+                            <b class="text-success">Đã xác nhận</b>
+                        }
+                        else{
+                            <b class="text-danger">Chưa xử lý</b>
+                        }
+                    </td>
+                    <td class="align-middle" style="min-width: 80px; width: 80px;">
+                       <a href="/Admin/Extension/Detail/@item.ExtensionId" class="btn btn-primary mx-1 px-2 py-1"><i class="fa-regular fa-edit fs-6"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div> *@

@@ -1,0 +1,130 @@
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model List<hospital.Models.Tbldepartment>
+<div class="d-flex mb-1">
+    <a href="/Admin/Doctor" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Thêm mới bác sĩ</h3>
+</div>
+<form action="" method="post" class="pb-2" id="myform">
+    <div class="row">
+        <div class="col-12 col-md-6">
+            <div class="py-1">
+                <label for="" class="fw-bold">Tên bác sĩ</label>
+                <input class="form-control border-primary" value="" type="text" name="Fullname" id="">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Số điện thoại</label>
+                <input class="form-control border-primary" value="" type="text" name="Phone" id="">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Email</label>
+                <input class="form-control border-primary" value="" type="text" name="Email" id="">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Ngày tạo</label>
+                <input class="form-control border-primary" value="" type="datetime-local" name="Createdat" id="">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Tài khoản</label>
+                <input class="form-control border-primary" value="" type="text" name="Username" id="">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Mật khẩu</label>
+                <input class="form-control border-primary" value="" type="text" name="Password" id="">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Khoa</label>
+                <select class="form-select border-primary" name="Departmentid" aria-label="Default select example">
+                    <option selected>--</option>
+                    @foreach(var item in Model){
+                        <option value="@item.Departmentid">@item.Name</option>
+                        
+                    }
+                </select>
+            </div>
+             <div class="py-1 d-flex flex-column">
+                <label for="" class="fw-bold">Anh đại diện</label>
+                <input class="form-control border-primary" type="text" value="" name="Avatar" id="urlCoverImage "
+                    onchange="loadimg()">
+                <img style="width: 250px;" id="img" class="img-fluid mx-auto" src="" alt="">
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+             <div class="py-1 d-flex flex-column">
+                <label for="" class="fw-bold">Chuyên ngành</label>
+                <textarea class="form-control border-primary" name="Specialization"></textarea>
+            </div>
+            <div class="py-1 d-flex flex-column">
+                <label for="" class="fw-bold">Quá trình đào tạo - Công tác</label>
+                <div id="editor1"></div>
+                <textarea class="d-none" name="Trainingexperience" id="textarea1"></textarea>
+            </div>
+            <div class="py-1 d-flex flex-column">
+                <label for="" class="fw-bold">Thế mạnh, kinh nghiệm công tác</label>
+                <div id="editor2"></div>
+                <textarea class="d-none" name="Strengthexperience" id="textarea2"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="py-1 d-flex flex">
+        <button type="button" class="btn btn-primary ms-auto" onclick="sumbitform1()">Thêm</button>
+    </div>
+    </div>
+</form>
+<script>
+    const quill1 = new Quill('#editor1', {
+    theme: 'snow',
+    modules: {
+            toolbar: [
+                ['bold', 'italic', 'underline'],     
+                ['link', 'image', 'blockquote', 'code-block'], 
+                [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                [{ 'header': [1, 2, false] }],
+                [{ 'color': [] }, { 'background': [] }],
+                [{ 'align': [] }],
+                ['clean']  ,
+                [{ 'size': ['10px', '20px', '80px'] }] 
+            ],
+            // formats: [
+            //     'align', 'image' // Các định dạng khác nếu cần
+            //   ],
+            imageResize: {
+                displaySize: true
+            },
+            
+        }
+    });
+    const quill2 = new Quill('#editor2', {
+    theme: 'snow',
+    modules: {
+            toolbar: [
+                ['bold', 'italic', 'underline'],     
+                ['link', 'image', 'blockquote', 'code-block'], 
+                [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                [{ 'header': [1, 2, false] }],
+                [{ 'color': [] }, { 'background': [] }],
+                [{ 'align': [] }],
+                ['clean']  ,
+                [{ 'size': ['10px', '20px', '80px'] }] 
+            ],
+            // formats: [
+            //     'align', 'image' // Các định dạng khác nếu cần
+            //   ],
+            imageResize: {
+                displaySize: true
+            },
+            
+        }
+    });
+    function sumbitform1(){
+        var form=document.getElementById('myform');
+        var textarea1=document.getElementById('textarea1');
+        var textarea2=document.getElementById('textarea2');
+        textarea1.value=quill1.root.innerHTML;
+        textarea2.value=quill2.root.innerHTML;
+        // textarea.value=tinymce.get('editor').getContent()
+        // replace(/<p>/g, '<div>').replace(/<\/p>/g, '</div>')
+        form.submit();
+    }
+</script>

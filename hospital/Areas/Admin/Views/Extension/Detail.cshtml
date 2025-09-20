@@ -1,0 +1,49 @@
+﻿@* 
+@using System.Globalization
+@using DO_AN_WEB_THUE_SACH.Database
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model TblExtension
+<div class="d-flex mb-1">
+    <a href="/Admin/Extension" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Chi tiết yêu cầu gia hạn sách</h3>
+</div>
+<div class="row" style="pointer-events: none; opacity: 0.9;">
+    <div class="col-6">
+        <div class="py-1">
+            <label for="" class="fw-bold">Tên người tạo</label>
+            <input class="form-control border-primary" value="@Model.CreateUser.Name">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Khách hàng</label>
+            <input class="form-control border-primary" value="@Model.RentalDetail?.RentalRecord?.User.Name">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Mã Khách hàng</label>
+            <input class="form-control border-primary" value="@Model.RentalDetail?.RentalRecord?.User.UserId" >
+        </div>
+    </div>
+    <div class="col-6" >
+        <div class="py-1">
+            <label for="" class="fw-bold">Ngày yêu cầu</label>
+            <input class="form-control border-primary" value="@Model.CreateDate?.ToString("hh:mm:ss dd/MM/yyyy")">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Gói gia hạn</label>
+            <input class="form-control border-primary" value="@Model.Package?.Name">
+        </div>
+        <div class="py-1 disabled">
+            <label for="" class="fw-bold">Trạng thái</label>
+            @if(Model.IsStatus==true){
+                <input class="form-control border-primary " value="Đã xác thực">
+            }else{
+                <input class="form-control border-primary " value="Chưa xử lý">
+            }
+        </div>
+    </div>
+</div>
+<div class="py-1 d-flex flex">
+    <a href="/Admin/Extension/IsActive/@Model.ExtensionId" class="btn btn-primary ms-auto">Xác nhận cho gia hạn</a>
+    <a href="/Admin/Extension/IsStatus/@Model.ExtensionId" class="btn btn-primary ms-auto">Không được gia hạn</a>
+</div> *@

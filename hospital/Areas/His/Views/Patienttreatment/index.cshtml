@@ -1,0 +1,112 @@
+﻿@using System.Globalization
+@{
+    Layout = "~/Areas/His/Views/Shared/_Layout.cshtml";
+    List<hospital.Models.Tbldisease> diseases = ViewBag.diseases;
+    List<hospital.Models.Tblpatienttreatmenttype> patienttreatmenttypes = ViewBag.patienttreatmenttypes;
+}
+@model hospital.Models.Tblmedicalexamination
+
+<div class="d-flex align-items-center mb-3">
+    <a class="btn btn-primary me-3" href="/His/Medicalexamination/examine/@Model.Outpatientregistrationid">
+        <i class="fa-solid fa-left-long"></i>
+    </a>
+    <h3 class="mb-0">Xử trí bệnh nhân</h3>
+</div>
+
+<h4 class="text-center fw-bold mb-4">Thông tin hành chính</h4>
+
+<form>
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label for="patientId" class="form-label fw-bold">Mã bệnh nhân</label>
+            <input type="text" class="form-control border-primary" id="patientId" value="@Model?.Outpatientregistration?.Patientid" disabled>
+        </div>
+        <div class="col-md-4">
+            <label for="patientName" class="form-label fw-bold">Họ tên</label>
+            <input type="text" class="form-control border-primary" id="patientName" value="@Model?.Outpatientregistration?.Patient?.Fullname" disabled>
+        </div>
+        <div class="col-md-4">
+            <label for="dateOfBirth" class="form-label fw-bold">Ngày sinh</label>
+            <input type="date" class="form-control border-primary" id="dateOfBirth" value="@Model?.Outpatientregistration?.Patient?.Dateofbirth?.ToString("yyyy-MM-dd")" disabled>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label for="genderSelect" class="form-label fw-bold">Giới tính</label>
+            <select class="form-select border-primary" id="genderSelect" disabled>
+                <option value="True" @(Model?.Outpatientregistration?.Patient?.Gender == true ? "selected" : "")>Nam</option>
+                <option value="False" @(Model?.Outpatientregistration?.Patient?.Gender == false ? "selected" : "")>Nữ</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="ethnicGroupSelect" class="form-label fw-bold">Dân tộc</label>
+            <select id="ethnicGroupSelect" class="form-select border-primary" disabled>
+                <option>Chọn Dân tộc</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="phoneInput" class="form-label fw-bold">Số điện thoại</label>
+            <input type="text" class="form-control border-primary" id="phoneInput" value="@Model?.Outpatientregistration?.Patient?.Phone" disabled>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <label for="addressInput" class="form-label fw-bold">Địa chỉ của bệnh nhân</label>
+        <input type="text" class="form-control border-primary" id="addressInput" value="@Model?.Outpatientregistration?.Patient?.Address" disabled>
+    </div>
+
+    <h4 class="text-center fw-bold mb-4">Thông tin khám bệnh</h4>
+
+    <input type="hidden" name="Redirecurl" value="/His/Medicalexamination/examine/@Model?.Outpatientregistrationid" />
+    <input type="hidden" name="Medicalexaminationid" value="@Model?.Medicalexaminationid" />
+    <input type="hidden" name="Outpatientregistrationid" value="@Model?.Outpatientregistrationid" />
+
+    <div class="mb-3">
+        <label for="diagnosisTextarea" class="form-label fw-bold">Chuẩn đoán ban đầu</label>
+        <textarea id="diagnosisTextarea" name="diagnosis" class="form-control border-primary" rows="3">@Model?.Diagnosis</textarea>
+    </div>
+
+    <div class="mb-3 d-flex align-items-center gap-3">
+        <label for="diseaseSelect" class="form-label fw-bold mb-0" style="min-width: 180px;">Bệnh</label>
+        <select id="diseaseSelect" name="Diseaseid" class="form-select border-primary" style="width: 200px;">
+            <option value="">-- Chọn bệnh --</option>
+            @foreach(var disease in diseases)
+            {
+                <option value="@disease.Diseaseid" @(Model?.Diseaseid == disease.Diseaseid ? "selected" : "")>@disease.Diseasename</option>
+            }
+        </select>
+        <input id="diseaseNameInput" name="Diseasename" type="text" class="form-control border-primary" value="@Model?.Diseasename" placeholder="Tên bệnh nếu không có trong danh sách" />
+    </div>
+
+    <div class="d-flex justify-content-center gap-3">
+        @foreach(var item in patienttreatmenttypes)
+        {
+            <button type="button" id="patienttreatmenttype@(item.Treatmenttypeid)" value="@item.Treatmenttypeid" class="btn btn-primary">
+                @item.Name
+            </button>
+        }
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        $.get('/Api/Ethnicgroup/Getinformation/', function (data) {
+            const $select = $('#ethnicGroupSelect');
+            $select.empty().append('<option value="">Chọn Dân tộc</option>');
+            data.forEach(function (item) {
+                let selected = item.ethnicid === 1 ? 'selected' : '';
+                $select.append(`<option value="${item.ethnicid}" ${selected}>${item.name}</option>`);
+            });
+        });
+        $("#diseaseSelect").change(function () {
+            $("#diseaseNameInput").val($(this).find('option:selected').text());
+        });
+        $("#patienttreatmenttype1").click(function () {
+            const treatmentTypeId = $(this).val();
+            const medExaminationId = "@Model?.Medicalexaminationid";
+            const outpatientRegId = "@Model?.Outpatientregistrationid";
+            window.location.href = `/His/Patienttreatment/Dischargeprescription/${medExaminationId}?Redirecurl=/His/Patienttreatment/index/${medExaminationId}?Redirecurl=/His/Medicalexamination/examine/${outpatientRegId}&&treatmenttypeid=${treatmentTypeId}`;
+        });
+    });
+</script>

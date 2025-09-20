@@ -1,0 +1,70 @@
+@using hospital.Models
+@{
+    Layout = "~/Areas/His/Views/Shared/_Layout.cshtml";
+    Tblmedicalexamination Medicalexamination=@ViewBag.Medicalexamination;
+}
+@model List<hospital.Models.Tblservicerequestdetail>
+<h3 class="m-0">Danh sách bệnh nhân chỉ định cận lâm sàn</h3>
+<div class="table-responsive">
+    <table class="table" style="width: 100%;">
+        <thead class="border-bottom-2 border-dark">
+            <tr>
+                <th scope="col">Mã bệnh nhân</th>
+                <th scope="col">Mã định danh</th>
+                <th scope="col">Tên bệnh nhân</th>
+                <th scope="col">Giới tính</th>
+                <th scope="col">Bác sĩ chỉ định</th>
+                <th scope="col">Thời gian chỉ định</th>
+                <th scope="col">Phòng thực hiện</th>
+                <th scope="col">Số thứ tự</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Chức năng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="align-middle" >@item.Servicerequest.Patientid</td>
+                    <td class="align-middle" >@item.Servicerequest.Patient.Personalid</td>
+                    <td class="align-middle" >@item.Servicerequest.Patient.Fullname</td>
+                    <td class="align-middle">@(item.Servicerequest.Patient.Gender==true?"Nam":"Nữ")</td>
+                    <td class="align-middle">@item.Servicerequest.Doctor.Fullname</td>
+                    <td class="align-middle">@item.Servicerequest.Requesttime?.ToString("dd/MM/yyyy hh:mm:ss")</td>
+                    <td class="align-middle" >@item.Outpatientclinic?.Name</td>
+                    <td class="align-middle" >Số thứ tự @item.Queueorder</td>
+                    <td>
+                        @if (item.Status == 1)
+                        {
+                            <span class="badge bg-warning text-dark">Đang chờ</span>
+                        }
+                        else if (item.Status == 2)
+                        {
+                            <span class="badge bg-secondary">Đã tiếp nhận</span>
+                        }
+                        else if (item.Status == 3)
+                        {
+                            <span class="badge bg-success">Hoàn thành</span>
+                        }
+                    </td>
+                    <td class="align-middle" style="min-width: 120px; width: 120px;">
+                        @if (item.Status == 1)
+                        {
+                            <a href="/His/servicerequest/resultdoctor/@item.Servicerequestdetailid" class="btn btn-warning mx-1 px-2 py-1"><i class="fa-solid fa-play"></i></a>
+                        }
+                        else if (item.Status == 2)
+                        {
+                            <a href="/His/servicerequest/resultdoctor/@item.Servicerequestdetailid" class="btn btn-secondary mx-1 px-2 py-1"><i class="fa-solid fa-play"></i></a>
+                        }
+                        else if (item.Status == 3)
+                        {
+                            <a href="/His/servicerequest/resultdoctor/@item.Servicerequestdetailid" class="btn btn-success mx-1 px-2 py-1"><i class="fa-solid fa-play"></i></a>
+                        }
+                        <a href="/His/Outpatientregistration/Delete/@item.Servicerequestdetailid" class="btn btn-danger mx-1 px-2 py-1"><i
+                                class="fa-regular fa-trash-can fs-6"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

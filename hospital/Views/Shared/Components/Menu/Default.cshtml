@@ -1,0 +1,22 @@
+﻿@using System.Globalization
+@model List<hospital.Models.Tblmenu>
+@foreach (var item in Model.Where(m=>m.Levels==1)){
+  var i=Model.Where(m=>m.Levels==2&&m.Parentid==item.Menuid).ToList();
+  if(i.Count()==0){
+    <li class="nav-item mx-2">
+      <a class="nav-link text-white text-nowrap fs-5" aria-current="page" href="@item.Link">@item.Title</a>
+    </li>
+  }else{
+    
+    <li class="nav-item dropdown mx-2">
+      <a class="nav-link dropdown-toggle text-white text-nowrap" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        @item.Title
+      </a>
+      <ul class="dropdown-menu">
+        @foreach (var item1 in i){
+          <li><a class="dropdown-item text-dark text-nowrap" href="@item1.Link">@item1.Title</a></li>
+        }
+      </ul>
+    </li>
+  }
+}

@@ -1,0 +1,79 @@
+@using hospital.Models
+@{
+    Layout = "~/Areas/His/Views/Shared/_Layout.cshtml";
+    Tblmedicalexamination Medicalexamination=@ViewBag.Medicalexamination;
+}
+@model Tblservicerequestdetail
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <div class="d-flex align-items-center">
+        <a class="btn btn-primary me-3" href="/his/servicerequest/indexdoctor"><i class="fa-solid fa-left-long"></i></a>
+        <h3 class="m-0 ">Nhập kết quả cận lâm sàng</h3>
+    </div>
+</div>
+<div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Thông tin bệnh nhân</h5>
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <label class="form-label">Họ tên:</label>
+                    <input type="text" class="form-control" value="@ViewBag.patient.Fullname" readonly>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Ngày sinh:</label>
+                    <input type="text" class="form-control" value="@ViewBag.patient.Dateofbirth?.ToString("dd/MM/yyyy")" readonly>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Giới tính:</label>
+                    <input type="text" class="form-control" value="@(ViewBag.patient.Gender==true?"Nam":"Nữ")" readonly>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label class="form-label">Địa chỉ:</label>
+                    <input type="text" class="form-control" value="@ViewBag.patient.Address" readonly>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label class="form-label">Chẩn đoán bệnh:</label>
+                    <input type="text" class="form-control" value="@Medicalexamination.Diseasename" readonly>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label class="form-label">Bác sĩ chỉ định:</label>
+                    <input type="text" class="form-control" value="@Model?.Servicerequest?.Doctor?.Fullname" readonly>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Thời gian bắt đầu:</label>
+                    <input type="text" class="form-control" value="@Model.Starttime?.ToString("HH:mm dd/MM/yyyy")" readonly>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Thời gian kết thúc:</label>
+                    <input type="text" class="form-control" value="@Model.Endtime?.ToString("HH:mm dd/MM/yyyy")" readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+    <form method="post" asp-action="SaveResult" asp-controller="ServiceRequestDetail">
+        <input type="hidden" value="@Model.Servicerequestdetailid" name="Servicerequestdetailid">
+        <div class="mb-3">
+            <label for="result" class="form-label">Kết quả cận lâm sàng (@Model.Service.Name):</label>
+            <textarea class="form-control" id="result" name="result" rows="4" required>@Model.Result</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="resultImage" class="form-label">Đường dẫn ảnh kết quả:</label>
+            <input type="text" class="form-control" id="resultImage" value="@Model.Resultimage" name="resultImage" placeholder="Nhập đường dẫn ảnh..." oninput="updateImagePreview()">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Xem trước ảnh:</label>
+            <div>
+                <img id="imagePreview" src="@Model.Resultimage" alt="Xem trước ảnh kết quả" class="img-fluid border" style="max-height: 300px;">
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Lưu kết quả</button>
+    </form>
+<script>
+    function updateImagePreview() {
+        const path = document.getElementById("resultImage").value;
+        document.getElementById("imagePreview").src = path;
+    }
+</script>
+

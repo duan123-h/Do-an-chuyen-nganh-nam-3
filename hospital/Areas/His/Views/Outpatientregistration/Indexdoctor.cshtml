@@ -1,0 +1,200 @@
+﻿@using System.Globalization
+@{
+    Layout = "~/Areas/His/Views/Shared/_Layout.cshtml";
+}
+@model List<hospital.Models.Tbloutpatientregistration>
+<h3>Danh sách bệnh nhân</h3>
+@* <div class="d-sm-flex flex-row d-block align-items-center">
+    <form action="" method="get" class="d-flex flex-row align-items-center">
+        <input name="search" type="text" class="form-control border-dark me-2" style="width: 250px;"
+            id="exampleFormControlInput1" placeholder="name@example.com">
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-search"></i></button>
+        <a href="/His/Outpatientregistration" class="btn btn-primary ms-2"><i class="fa-solid fa-rotate-right"></i></a>
+    </form>
+</div> *@
+<div class="d-sm-flex flex-row d-block align-items-center">
+    <button class="btn btn-primary me-2" value="" id="call">Gọi khám</button>
+    <button class="btn btn-primary me-2" value="" id="examine">Khám bệnh</button>
+    <button class="btn btn-primary me-2" value="" disabled id="service">Chỉ định dịch vụ</button>
+    <div class="btn-group me-2">
+        <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            In ấn
+        </button>
+        <ul class="dropdown-menu">
+            <li><button id="linkprintdonthuoc" disabled class="dropdown-item">Đơn thuốc</button></li>
+            <li><button id="linkprintcls" disabled class="dropdown-item">Phiếu hướng dẫn cls</button></li>
+        </ul>
+    </div>
+</div>
+<div class="d-flex">
+    <div class="col-6">
+        <div class="table-responsive overflow-auto" style="max-height: 75vh;">
+            <table id="Patienttable" class="table" style="width: 100%;">
+                <thead class="border-bottom-2 border-dark">
+                    <tr>
+                        <th scope="col"></th>
+                        <th scope="col">Mã TN</th>
+                        <th scope="col">Mã BN</th>
+                        <th scope="col">Mã DD</th>
+                        <th scope="col">Tên bệnh nhân</th>
+                        <th scope="col">Giới tính</th>
+                        <th scope="col">Ngày tiếp nhận</th>
+                        <th scope="col">Số thứ tự</th>
+                        <th scope="col">Trạng thái</th>
+                        @* <th scope="col">Chức năng</th> *@
+                    </tr>
+                </thead>
+                <tbody >
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="align-middle"><input type="checkbox" class="row-check" /></td>
+                            <td class="align-middle" >@item.Outpatientregistrationid</td>
+                            <td class="align-middle" >@item.Patientid</td>
+                            <td class="align-middle" >@item.Patient.Personalid</td>
+                            <td class="align-middle" >@item.Patient.Fullname</td>
+                            <td class="align-middle">@(item.Patient.Gender==true?"Nam":"Nữ")</td>
+                            <td class="align-middle">@item.Registrationtime?.ToString("dd/MM/yyyy")</td>
+                            <td class="align-middle" >Số thứ tự @item.Queueorder</td>
+                            <td class="align-middle">
+                                <div class="fs-7 my-1 p-2  badge bg-primary">@(item.Examinationstatus?.Name)</div>
+                            </td>
+                            @* <td class="align-middle" style="min-width: 110px; width: 110px;">
+                                <a href="/His/Outpatientregistration/Edit/@item.Outpatientregistrationid" class="btn btn-primary mx-1 px-2 py-1"><i class="fa-regular fa-edit fs-6"></i></a>
+                                <a href="/His/Outpatientregistration/Delete/@item.Outpatientregistrationid" class="btn btn-danger mx-1 px-2 py-1"><i
+                                        class="fa-regular fa-trash-can fs-6"></i></a>
+                            </td> *@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="ps-3 col-6 bg-white">
+        <h2 class="text-center fw-bold">Thông tin bệnh nhận</h2>
+        <div class="py-2 d-flex align-items-center">
+            <label style="min-width: 150px;" class="text-mutd fw-bold">Mã BN</label><p id="patientid" class="ms-2 mb-0 fw-bold text-primary"></p>
+        </div>
+        <div class="py-2 d-flex align-items-center">
+            <label style="min-width: 150px;" class="text-mutd fw-bold">Họ và tên</label><h2 id="fullname" class="ms-2 mb-0 fw-bold text-danger"></h2>
+        </div>
+        <div class="py-2 d-flex align-items-center">
+            <label style="min-width: 150px;" class="text-mutd fw-bold">Địa chỉ</label><p id="address" class="ms-2 mb-0 fw-bold text-primary"></p>
+        </div>
+        <div class="py-2 d-flex align-items-center">
+            <div class="col-6 d-flex align-items-center">
+                <label style="min-width: 150px;" class="text-mutd fw-bold">Ngày sinh</label><p id="dateofbirth" class="ms-2 mb-0 fw-bold text-primary"></p>
+            </div>
+            <div class="col-6 d-flex align-items-center">
+                <label style="min-width: 150px;" class="text-mutd fw-bold">Giới tính</label><p id="gender" class="ms-2 mb-0 fw-bold text-primary"></p>
+            </div>
+        </div>
+         <div class="py-2 d-flex align-items-center">
+            <label style="min-width: 150px;" class="text-mutd fw-bold">Số điện thoại</label><p id="phone" class="ms-2 mb-0 fw-bold text-primary"></p>
+        </div>
+        <div class="py-2 d-flex align-items-center">
+            <label style="min-width: 150px;" class="text-mutd fw-bold">Email</label><p id="email" class="ms-2 mb-0 fw-bold text-primary"></p>
+        </div>
+        <div class="py-2 d-flex align-items-center">
+            <label style="min-width: 150px;" class="text-mutd fw-bold">Số thứ tự</label><p id="queueorder" class="ms-2 mb-0 fw-bold text-primary"></p>
+        </div>
+        <div class="py-2 d-flex align-items-center">
+            <label style="min-width: 150px;" class="text-mutd fw-bold">Thời gian tiếp nhận</label><p id="registrationtime" class="ms-2 mb-0 fw-bold text-primary"></p>
+        </div>
+        <div class="py-2 d-flex align-items-center">
+            <label style="min-width: 150px;" class="text-mutd fw-bold">Chẩn đoán</label><p id="diseasename" class="ms-2 mb-0 fw-bold text-primary"></p>
+        </div>
+        <div class="py-2 d-flex align-items-center">
+            <label style="min-width: 150px;" class="text-mutd fw-bold">Xử trí</label><p id="treatmenttype" class="ms-2 mb-0 fw-bold text-primary"></p>
+        </div>
+    </div>
+</div>
+ <script src="https://cdn.jsdelivr.net/npm/moment@2.29.1/moment.min.js"></script>
+ <script>
+    $(document).ready(function () {
+      $("#Patienttable tbody tr").click(function () {
+        $(".row-check").prop("checked", false);
+        $("#Patienttable tbody tr td").css("background-color", "");
+
+        $(this).find(".row-check").prop("checked", true);
+        $(this).find("td").css("background-color", "#f3e5c0");
+
+        const cells = $(this).find("td");
+        const id = cells.eq(1).text();
+        $("#call").val(id);
+        $("#examine").val(id);
+        $.get(`/Api/Outpatientregistration/Getinformation/${id}`, function(data) {
+            $("#patientid").text(data.patient.patientid);
+            $("#fullname").text(data.patient.fullname);
+            $("#address").text(data.patient.address);
+            $("#dateofbirth").text(data.patient.dateofbirth);
+            $("#gender").text(data.patient.gender==true?"Nam":"Nữ");
+            $("#phone").text(data.patient?.phone?? "");
+            $("#email").text(data.patient?.email?? "");
+            $("#queueorder").text(data.queueorder);
+            var formattedTime = moment(data.registrationtime).format('DD/MM/YYYY HH:mm:ss');
+            $("#registrationtime").text(formattedTime);
+            $("#treatmenttype").text(data.tblmedicalexaminations[0]?.treatmenttype?.name?? "")
+            $("#diseasename").text(data.tblmedicalexaminations[0]?.diseasename?? "")
+            if(data.tblmedicalexaminations[0]?.medicalexaminationid==null){
+                $('#linkprintdonthuoc').prop("disabled", true);
+                $('#linkprintcls').prop("disabled", true);
+                $('#service').prop("disabled", true);
+            }else{
+                $('#linkprintdonthuoc').prop("disabled", false);
+                $('#linkprintcls').prop("disabled", false);
+                $('#service').prop("disabled", false);
+                $('#linkprintdonthuoc').val(data.tblmedicalexaminations[0]?.medicalexaminationid);
+                $('#linkprintcls').val(data.tblmedicalexaminations[0]?.medicalexaminationid);
+                $('#service').val(data.tblmedicalexaminations[0]?.medicalexaminationid);
+            }
+        }).fail(function(xhr, status, error) {         
+        });
+        $("#output").html(`Bạn đã chọn:<br> ID: ${id} <br> Tên: ${name} <br> Tuổi: ${age}`);
+      });
+      $("#call").click(function () {
+        const id = $(this).val();;
+        $.get(`/Api/Outpatientregistration/Getinformation/${id}`, function(data) {
+            var voice=`Mời bệnh nhân ${data.patient.fullname} số thứ tự ${data.queueorder} vào ${data.outpatientclinic.name} để khám`
+            if ('speechSynthesis' in window) {
+                var utterance = new SpeechSynthesisUtterance(voice);
+                utterance.lang = 'vi-VN';
+                utterance.rate = 0.8;
+                utterance.pitch = 0.8;
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Trình duyệt của bạn không hỗ trợ chức năng đọc văn bản.");
+            }
+        }).fail(function(xhr, status, error) {         
+        });
+      });
+      $("#examine").click(function () {
+        const id = $(this).val();
+        if(!id){
+            return;
+        }
+        window.location.href = `/His/Medicalexamination/examine/${id}`;
+      });
+      $("#service").click(function () {
+        const id = $(this).val();
+        if(!id){
+            return;
+        }
+        window.location.href = `/His/servicerequest/index/${id}`;
+      });
+      $("#linkprintdonthuoc").click(function () {
+        const id = $(this).val();
+        if(!id){
+            return;
+        }
+        window.open(`/His/print/Prescription/${id}`, '_blank');
+      });
+      $("#linkprintcls").click(function () {
+        const id = $(this).val();
+        if(!id){
+            return;
+        }
+        window.location.href = `/His/servicerequest/index/${id}`;
+      });
+    });
+  </script>

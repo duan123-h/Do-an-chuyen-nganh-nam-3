@@ -1,0 +1,231 @@
+﻿@using System.Globalization
+@{
+    Layout = "~/Areas/His/Views/Shared/_Layout.cshtml";
+    List<hospital.Models.Tbldisease> diseases = ViewBag.diseases;
+    List<hospital.Models.Tblmedicalexamination> history = ViewBag.history;
+}
+@model hospital.Models.Tblmedicalexamination
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <div class="d-flex align-items-center">
+        <a href="/His/Outpatientregistration/Indexdoctor" class="btn btn-primary me-3"><i class="fa-solid fa-left-long"></i></a>
+        <h3 class="m-0">Khám bệnh</h3>
+    </div>
+</div>
+
+<!-- Thông tin bệnh nhân -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white fw-bold">Thông tin bệnh nhân</div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold text-dark">Mã bệnh nhân</label>
+                <input class="form-control" disabled value="@Model?.Outpatientregistration?.Patientid">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold text-dark">Họ tên</label>
+                <input class="form-control" disabled value="@Model?.Outpatientregistration?.Patient?.Fullname">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold text-dark">Ngày sinh</label>
+                <input class="form-control" type="date" disabled value="@Model?.Outpatientregistration?.Patient?.Dateofbirth?.ToString("yyyy-MM-dd")">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold text-dark">Giới tính</label>
+                <select class="form-select" disabled>
+                    <option selected="@(Model?.Outpatientregistration?.Patient?.Gender == true)">Nam</option>
+                    <option selected="@(Model?.Outpatientregistration?.Patient?.Gender == false)">Nữ</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold text-dark">Dân tộc</label>
+                <select id="EthnicgroupSelect" class="form-select" disabled>
+                    <option selected>Chọn Dân tộc</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold text-dark">Số điện thoại</label>
+                <input class="form-control" disabled value="@Model?.Outpatientregistration?.Patient?.Phone">
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold text-dark">Địa chỉ</label>
+                <input class="form-control" disabled value="@Model?.Outpatientregistration?.Patient?.Address">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tab selector -->
+<div class="col-12 mb-3">
+    <span class="badge bg-primary fs-6">@Model?.Outpatientregistration?.Outpatientclinic?.Name</span>
+    <ul class="nav nav-tabs mt-3" id="examTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="exam-tab" data-bs-toggle="tab" data-bs-target="#exam" type="button" role="tab" aria-controls="exam" aria-selected="true">Khám bệnh</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab" aria-controls="history" aria-selected="false">Lịch sử khám bệnh</button>
+        </li>
+    </ul>
+</div>
+
+<!-- Nội dung các tab -->
+<div class="tab-content" id="examTabContent">
+    <!-- Tab: Khám bệnh -->
+    <div class="tab-pane fade show active" id="exam" role="tabpanel" aria-labelledby="exam-tab">
+        <form action="/His/Medicalexamination/examine/" method="post">
+            <input type="hidden" name="Redirecurl" value="/His/Medicalexamination/examine/@Model?.Outpatientregistrationid" />
+            <input type="hidden" name="Medicalexaminationid" value="@Model?.Medicalexaminationid" />
+            <input type="hidden" id="OutpatientregistrationidInput" name="Outpatientregistrationid" value="@Model?.Outpatientregistrationid" />
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white fw-bold">Khám và chỉ số sinh tồn</div>
+                <div class="card-body row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-dark">Khám toàn thân</label>
+                        <textarea class="form-control border-primary" name="generalexam">@Model?.Generalexam</textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-dark">Khám bộ phận</label>
+                        <textarea class="form-control border-primary" name="bodypartexam">@Model?.Bodypartexam</textarea>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold text-dark">Mạch (lần/phút)</label>
+                        <input class="form-control border-primary" type="text" name="heartrate" id="heartrateInput" value="@Model?.Heartrate">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold text-dark">Nhiệt độ (°C)</label>
+                        <input class="form-control border-primary" type="text" name="temperature" id="temperatureInput" value="@Model?.Temperature">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold text-dark">Huyết áp (mmHg)</label>
+                        <input class="form-control border-primary" type="text" name="bloodpressure" id="bloodpressureInput" value="@Model?.Bloodpressure">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold text-dark">Cân nặng (Kg)</label>
+                        <input class="form-control border-primary" type="text" name="weight" id="weightInput" value="@Model?.Weight">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold text-dark">Chiều cao (Cm)</label>
+                        <input class="form-control border-primary" type="text" name="height" id="heightInput" value="@Model?.Height">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold text-dark">BMI</label>
+                        <div id="bmi" class="form-control bg-light text-dark fw-bold"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white fw-bold">Chuẩn đoán</div>
+                <div class="card-body row g-3">
+                    <div class="col-12">
+                        <label class="form-label fw-semibold text-dark">Chuẩn đoán ban đầu</label>
+                        <textarea class="form-control border-primary" name="diagnosis">@Model?.Diagnosis</textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-dark">Bệnh</label>
+                        <select class="form-select border-primary" name="Diseaseid" id="DiseaseidSelect">
+                            <option value="">-- Chọn bệnh --</option>
+                            @foreach (var i in diseases)
+                            {
+                                <option value="@i?.Diseaseid" @(Model?.Diseaseid == i?.Diseaseid ? "selected" : "")>@i?.Diseasename</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tên bệnh</label>
+                        <input class="form-control border-primary" type="text" name="Diseasename" id="DiseasenameInput" value="@Model?.Diseasename">
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-start mb-5">
+                <button type="button" id="btnhandle" value="@Model?.Medicalexaminationid" class="btn btn-primary me-2">Xử trí</button>
+                <button type="button" id="btnsever" value="@Model?.Medicalexaminationid" class="btn btn-primary me-2">Chỉ định CLS</button>
+                <button type="submit" class="btn btn-primary">Lưu</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tab: Lịch sử khám bệnh -->
+    <div class="tab-pane fade" id="history" role="tabpanel" aria-labelledby="history-tab">
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-primary text-white fw-bold">Lịch sử khám bệnh</div>
+            <div class="card-body">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ngày đăng ký khám</th>
+                            <th>Chuẩn đoán</th>
+                            <th>Bác sĩ</th>
+                            <th>phòng khám</th>
+                            <th>xử trí</th>
+                            <th>chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                       @foreach(var item in history){
+                        <tr>
+                            <td>@(item.Outpatientregistration?.Registrationtime?.ToString("dd/MM/yyyy hh:mm:ss"))</td>
+                            <td>@item.Diseasename </td>
+                            <td>@item.Doctor.Fullname</td>
+                            <td>@(item.Outpatientregistration?.Outpatientclinic?.Name)</td>
+                            <td>@item.Treatmenttype?.Name</td>
+                            <td><a target="_blank" href="/His/Medicalexamination/examine/@item.Outpatientregistrationid" class="btn btn-primary mx-1 px-2 py-1"><i class="fa-solid fa-play"></i></a></td>
+                        </tr>
+                       }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        BMI($("#weightInput").val(), $("#heightInput").val());
+        $("#btnhandle").prop("disabled", $("#btnhandle").val() <= 0);
+        $("#btnsever").prop("disabled", $("#btnsever").val() <= 0);
+
+        $.get('/Api/Ethnicgroup/Getinformation/', function (data) {
+            const $select = $('#EthnicgroupSelect');
+            $select.empty().append('<option value="">Chọn Dân tộc</option>');
+            data.forEach(function (dept) {
+                $select.append(`<option value="${dept.ethnicid}" ${dept.ethnicid == 1 ? 'selected' : ''}>${dept.name}</option>`);
+            });
+        });
+
+        $("#DiseaseidSelect").change(function () {
+            $("#DiseasenameInput").val($(this).find('option:selected').text());
+        });
+
+        $("#btnhandle").click(function () {
+            const id = $("#OutpatientregistrationidInput").val();
+            window.location.href = `/His/Patienttreatment/index/${$(this).val()}?Redirecurl=/His/Medicalexamination/examine/${id}`;
+        });
+
+        $("#btnsever").click(function () {
+            const id = $("#OutpatientregistrationidInput").val();
+            window.location.href = `/His/servicerequest/index/${$(this).val()}?Redirecurl=/His/Medicalexamination/examine/${id}`;
+        });
+    });
+
+    function BMI(weight, heightCm) {
+        if (isNaN(weight) || isNaN(heightCm) || weight <= 0 || heightCm <= 0) {
+            $('#bmi').text('Vui lòng nhập đúng cân nặng và chiều cao.');
+            return;
+        }
+        const heightM = heightCm / 100;
+        const bmi = (weight / (heightM * heightM)).toFixed(2);
+        let category = '';
+        if (bmi < 18.5) category = "Gầy";
+        else if (bmi < 25) category = "Bình thường";
+        else if (bmi < 30) category = "Thừa cân";
+        else category = "Béo phì";
+        $('#bmi').html(`Chỉ số BMI: <b>${bmi}</b><br>Phân loại: <b>${category}</b>`);
+    }
+
+    $("#weightInput, #heightInput").on("change", function () {
+        BMI($("#weightInput").val(), $("#heightInput").val());
+    });
+</script>

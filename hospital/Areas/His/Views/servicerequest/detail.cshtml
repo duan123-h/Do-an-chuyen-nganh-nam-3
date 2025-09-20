@@ -1,0 +1,102 @@
+@using hospital.Models
+@{
+    Layout = "~/Areas/His/Views/Shared/_Layout.cshtml";
+    List<Tblservicecategory> Servicetypes = ViewBag.Servicetypes;
+}
+@model Tblservicerequest
+
+<div class="container mt-4">
+    <div class="d-flex mb-1">
+        <a href="/His/servicerequest/index/@Model.Medicalexaminationid" class="btn btn-primary me-2" ><i class="fa-solid fa-left-long"></i></a>
+        <h3 class="m-0">Chi tiết phiếu chỉ định dịch vụ</h3>
+    </div>
+    <div class="row">
+        <div class="col-md-6 border-end">
+            <h5 class="mb-3">Chọn dịch vụ</h5>
+            <ul class="nav nav-tabs mb-3" id="serviceTabs" role="tablist">
+                @foreach (var item in Servicetypes)
+                {
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link @(item == Servicetypes.First() ? "active" : "")" id="service@(item.Servicecategoryid)-tab"
+                            data-bs-toggle="tab" data-bs-target="#service@(item.Servicecategoryid)" type="button">@item.Name</button>
+                    </li>
+                }
+            </ul>
+
+            <div class="tab-content overflow-auto" id="serviceTabContent" style="max-height: 400px;">
+                @foreach (var item in Servicetypes)
+                {
+                    <div class="tab-pane fade @(item == Servicetypes.First() ? "show active" : "")" id="service@(item.Servicecategoryid)" role="tabpanel">
+                        @foreach (var svc in item.Tblservices)
+                        {
+                            <form action="/his/servicerequest/detailcreate" method="post">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h6 class="card-title">@svc.Name</h6>
+                                        <p class="mb-1">Mã dịch vụ: @svc.Serviceid</p>
+                                        <p class="mb-1">Giá: @svc.Price</p>
+                                        <input type="hidden" name="Serviceid" value="@svc.Serviceid" />
+                                        <input type="hidden" name="Servicerequestid" value="@Model.Servicerequestid" />
+                                        <label class="form-label">Phòng thực hiện</label>
+                                        <select class="form-select mb-2" name="Outpatientclinicid">
+                                            @foreach (var clinic in svc.Tblservicelocations)
+                                            {
+                                                <option value="@clinic.Outpatientclinicid">@clinic.Outpatientclinic.Name</option>
+                                            }
+                                        </select>
+                                        <button type="submit" class="btn btn-primary w-100">Thêm chỉ định</button>
+                                    </div>
+                                </div>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h5 class="mb-3">Dịch vụ đã chỉ định</h5>
+
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã chỉ định</th>
+                        <th>Tên dịch vụ</th>
+                        <th>Phòng thực hiện</th>
+                        <th>Giá</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach(var i in Model.Tblservicerequestdetails){
+                        <tr>
+                            <td>@i.Servicerequestdetailid</td>
+                            <td>@i.Service.Name</td>
+                            <td>@i.Outpatientclinic?.Name</td>
+                            <td>@i.Service.Price</td>
+                            <td>
+                                @if (i.Status == 1)
+                                {
+                                    <span class="badge bg-warning text-dark">Đang chờ</span>
+                                }
+                                else if (i.Status == 2)
+                                {
+                                    <span class="badge bg-secondary">Đã tiếp nhận</span>
+                                }
+                                else if (i.Status == 3)
+                                {
+                                    <span class="badge bg-success">Hoàn thành</span>
+                                }
+                            </td>
+                            <td>
+                                <a href="/his/servicerequest/result/@i.Servicerequestdetailid" class="btn btn-sm btn-info"><i class="fa-regular fa-edit fs-6"></i></a>
+                                <a href="/his/servicerequest/deletedetail/@i.Servicerequestdetailid" class="btn btn-sm btn-danger"><i
+                                class="fa-regular fa-trash-can fs-6"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

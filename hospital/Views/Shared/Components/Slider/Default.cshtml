@@ -1,0 +1,44 @@
+﻿@using System.Globalization
+@model List<hospital.Models.Tblslider>
+  <div class="swiper slide pt-4">
+     <div class="swiper-wrapper">
+        @foreach (var item in Model){
+          <div class=" swiper-slide card" style="background: none;border: none;">
+            @* <img src="@item.Imagepath" class="img-fluid" style="height: 300px;aspect-ratio: 12 / 3;object-fit: cover;display: block;border-radius: 10px;"  alt="..." > *@
+             <img src="@item.Imagepath" class="img-fluid" style="max-height: 500px;border-radius: 10px;"  alt="..." >
+          </div>
+        }
+    </div>
+</div>
+<script>
+    const slide = new Swiper('.slide', {
+            direction: 'horizontal',
+            loop: true,
+            autoplay: {
+                delay: 2000,
+                disableOnInteraction: false
+            },
+            breakpoints: {
+				360: {
+					slidesPerView: 1,
+				},
+				600: {
+					slidesPerView: 1,
+				},
+				767: {
+					slidesPerView: 1,
+				},
+				991: {
+					slidesPerView: 1,
+				},
+				1200: {
+					slidesPerView: 1,
+				},
+				1400: {
+					slidesPerView: 1,
+				}
+			},
+            spaceBetween: 20,
+            speed: 800
+        });
+</script>

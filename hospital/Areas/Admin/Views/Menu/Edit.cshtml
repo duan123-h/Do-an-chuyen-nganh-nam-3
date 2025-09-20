@@ -1,0 +1,72 @@
+@using hospital.Models
+@{
+    List<Tblmenu> menus=ViewBag.menus;
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model Tblmenu
+<div class="d-flex mb-1">
+    <a href="/Admin/Menu" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Chỉnh sửa menu</h3>
+</div>
+<form action="/Admin/Menu/Edit" method="post" class="pb-2">
+    <div class="col">
+        @* <div class="py-1 d-none">
+            <input class="form-control border-primary" value="@Model.Menuid" type="text" name="Menuid" id="">
+        </div> *@
+        <input type="hidden" name="Menuid" value="@Model.Menuid">
+        <div class="py-1">
+            <label for="" class="fw-bold">Tiêu đề</label>
+            <input class="form-control border-primary" type="text" name="Title" value="@Model.Title" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Cấp</label>
+            <input class="form-control border-primary" type="text" name="Levels" value="@Model.Levels" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Menu Cha</label>
+            <select class="form-select border-primary select-primary" name="ParentId" aria-label="Default select example">
+                <option selected>--</option>
+                @foreach(var item in menus.Where(m=>m.Levels==1&&m.Menuid!=Model.Menuid)){
+                    if(item.Menuid==Model.Parentid){
+                        <option selected value="@item.Menuid">@item.Title</option>
+                    }else{
+                        <option value="@item.Menuid">@item.Title</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">vị trí</label>
+            <select class="form-select border-primary select-primary" name="Position" aria-label="Default select example">
+                <option selected>--</option>
+                @if(Model.Position==1){
+                    <option selected value="1">Menu tóp</option>
+                    <option value="2">Footer</option>
+                }else{
+                    <option value="1">Menu tóp</option>
+                    <option selected value="2">Footer</option>
+                }
+            </select>
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Đường dẫn</label>
+            <input class="form-control border-primary" type="text" name="Link" value="@Model.Link" id="">
+        </div>
+         <div class="py-1">
+            <label for="" class="fw-bold">Trạng thái</label>
+            <select class="form-select border-primary" name="Isactive" aria-label="Default select example">
+                <option selected>--</option>
+                @if(Model.Isactive==true){
+                    <option selected value="True">Hiện</option>
+                    <option value="false">Ẩn</option>
+                }else{
+                    <option value="True">Hiện</option>
+                    <option selected value="false">Ẩn</option>
+                }
+            </select>
+        </div>
+        <div class="py-1 d-flex flex">
+            <button type="submit" class="btn btn-primary ms-auto">Cập nhật</button>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,24 @@
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model hospital.Models.Tblroomtype
+<div class="d-flex mb-1">
+    <a href="/Admin/Roomtype" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Chỉnh sửa hạng phòng</h3>
+</div>
+<form action="/Admin/Roomtype/Edit" method="post" id="myform" class="pb-2">
+    <div class="col">
+        <input type="hidden" value="@Model.Roomtypeid" name="Roomtypeid">
+        <div class="py-1">
+            <label for="" class="fw-bold">Tên hạng phòng</label>
+            <input class="form-control border-primary" type="text" value="@Model.Name" name="Name" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">giá hạng phòng</label>
+            <input class="form-control border-primary" type="number" value="@Model.Price" name="Price" id="">
+        </div>
+        <div class="py-1 d-flex flex">
+            <button type="submit" class="btn btn-primary ms-auto">Cặp nhật</button>
+        </div>
+    </div>
+</form>

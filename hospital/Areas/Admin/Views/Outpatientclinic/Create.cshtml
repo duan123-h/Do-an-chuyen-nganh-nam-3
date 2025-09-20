@@ -1,0 +1,41 @@
+@using hospital.Models
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model List<Tbldepartment> 
+<div class="d-flex mb-1">
+    <a href="/Admin/Outpatientclinic" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Thêm mới phòng khám</h3>
+</div>
+<form action="" method="post" class="pb-2" >
+    <div class="col">
+        <div class="py-1 d-none">
+            <input class="form-control border-primary"  type="text" name="Outpatientclinicid" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Tên phòng khám</label>
+            <input class="form-control border-primary" type="text" name="Name" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Khoa</label>
+            <select class="form-select border-primary" name="Departmentid" aria-label="Default select example">
+                <option selected>--</option>
+                @foreach(var item in Model){
+                    <option value="@item.Departmentid">@item.Name</option>
+                    
+                }
+            </select>
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Trạng thái</label>
+            <select class="form-select border-primary" name="Isactive" aria-label="Default select example">
+                <option selected value="">--</option>
+                <option selected value="True">Hiện</option>
+                <option value="false">Ẩn</option>
+            </select>
+        </div>
+        <div class="py-1 d-flex flex">
+            <button  type="submit" class="btn btn-primary ms-auto">Thêm</button>
+        </div>
+    </div>
+</form>

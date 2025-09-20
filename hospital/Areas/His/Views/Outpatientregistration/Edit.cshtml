@@ -1,0 +1,220 @@
+@using hospital.Models
+@{
+    Layout = "~/Areas/His/Views/Shared/_Layout.cshtml";
+    List<Tbloutpatientclinic> outpatientclinics=  ViewBag.outpatientclinics1;
+}
+@model hospital.Models.Tbloutpatientregistration
+<div class="d-flex mb-1">
+    <a href="/His/Outpatientregistration" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Tiếp nhận bệnh nhân</h3>
+</div>
+<form action="/HIs/Outpatientregistration/Edit" method="post" class="pb-2" id="myform">
+    <input type="hidden" value="@Model.Patientid" id="PatientidInput">
+    <input type="hidden" value="@Model.Outpatientregistrationid" name="Outpatientregistrationid">
+    <div class="row">
+        <div class="col-12 col-md-6">
+            <div class="py-1">
+                <label for="" class="fw-bold">CCCD</label>
+                <div class="d-flex">
+                    <input class="form-control border-primary" value="@Model.Patient.Personalid" type="text" name="Personalid" id="PersonalidInput">
+                </div>
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Họ và tên</label>
+                <input class="form-control border-primary" value="@Model.Patient.Fullname" type="text" name="Fullname" id="FullnameInput">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Ngày sinh</label>
+                <input class="form-control border-primary" value="@Model.Patient.Dateofbirth?.ToString("yyyy-MM-dd")" type="date" name="dateofbirth" id="">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Giới tính</label>
+                <select class="form-select border-primary" name="Gender" id="GenderSelect" aria-label="Default select example">
+                    @if(@Model.Patient.Gender==true){
+                        <option selected value="True">Nam</option>
+                        <option value="False">Nữ</option>
+                    }else{
+                        <option value="True">Nam</option>
+                        <option selected value="False">Nữ</option>
+                    }
+                </select>
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Số điện thoại</label>
+                <input class="form-control border-primary" value="@Model.Patient.Phone" type="text" name="Phone" id="PhoneInput">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Email</label>
+                <input class="form-control border-primary" value="@Model.Patient.Email" type="text" name="Email" id="EmailInput">
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="py-1">
+                <label for="" class="fw-bold">Tỉnh</label>
+                <select id="ProvinceSelect" class="form-select border-primary"  name="Provinceid" aria-label="Default select example">
+                </select>
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Huyện/Thành phó</label>
+                <select id="DistrictSelect" class="form-select border-primary"  name="Districtid" aria-label="Default select example">
+                    <option >Chọn Huyện/Thành phó</option>
+                </select>
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Xã,phường</label>
+                <select id="CommuneSelect" class="form-select border-primary"  name="Communeid" aria-label="Default select example">
+                    <option selected>Chọn Xã,phường</option>
+                </select>
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Thôn xóm</label>
+                <select id="HamletSelect" class="form-select border-primary"  name="Hamletid" aria-label="Default select example">
+                    <option selected>Chọn Thôn xóm</option>
+                </select>
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Địa chỉ</label>
+                <input class="form-control border-primary" value="" type="text" name="Address" id="AddressInput">
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Dân tộc</label>
+                <select id="EthnicgroupSelect" class="form-select border-primary"  name="Ethnicid" aria-label="Default select example">
+                    <option selected>Chọn Dân tộc</option>
+                </select>
+            </div>
+            <div class="py-1">
+                <label for="" class="fw-bold">Chọn phòng khám</label>
+                <select class="form-select border-primary" name="Outpatientclinicid" aria-label="Default select example">
+                    <option selected>--</option>
+                    @foreach (var item in outpatientclinics)
+                    {
+                        if(Model.Outpatientclinicid==item.Outpatientclinicid){
+                            <option selected value="@item.Outpatientclinicid">@item.Name</option>
+                        }else{
+                            <option value="@item.Outpatientclinicid">@item.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="py-1 d-flex flex">
+            <button type="submit" class="btn btn-primary ms-auto">Cập nhật</button>
+        </div>
+    </div>
+</form>
+<script>
+    const ProvinceSelect=$('#ProvinceSelect');
+    const DistrictSelect=$('#DistrictSelect');
+    const CommuneSelect=$('#CommuneSelect');
+    const HamletSelect=$('#HamletSelect');
+    function updateaddressinput(){
+        const AddressInput= $('#AddressInput');
+        const Province=ProvinceSelect.find('option:selected').text();;
+        const District=DistrictSelect.find('option:selected').text();;
+        const Commune=CommuneSelect.find('option:selected').text();;
+        const Hamlet=HamletSelect.find('option:selected').text();;
+        const parts = [Province, District, Commune, Hamlet].filter(Boolean);
+        const address = parts.join(' - ');
+        AddressInput.val(address);
+    }
+    $.get('/Api/Province/Getinformation/', function(data) {
+        ProvinceSelect.empty().append('<option value="">Chọn tỉnh</option>');
+        data.forEach(function(dept) {
+            ProvinceSelect.append(`<option value="${dept.provinceid}">${dept.name}</option>`);
+        });
+    });
+    $.get('/Api/Ethnicgroup/Getinformation/', function(data) {
+        const $select = $('#EthnicgroupSelect');
+        $select.empty().append('<option value="">Chọn Dân tộc</option>');
+        data.forEach(function(dept) {
+            $select.append(`<option value="${dept.ethnicid}">${dept.name}</option>`);
+        });
+    });
+    function updateDistrictSelect(selectedValue){
+        $.get(`/Api/District/Getinformation/${selectedValue}`, function(data) {
+            DistrictSelect.empty().append('<option value="">Chọn Huyện/Thành phó</option>');
+            data.forEach(function(dept) {
+                DistrictSelect.append(`<option value="${dept.districtid}">${dept.name}</option>`);
+            });
+            CommuneSelect.empty().append('<option value="">Chọn Xã,phường</option>');
+            HamletSelect.empty().append('<option value="">Chọn Thôn xóm</option>');
+            updateaddressinput();
+            DistrictSelect.trigger('data-loaded');
+        }).fail(function(xhr, status, error) {
+             DistrictSelect.empty().append('<option value="">Chọn Huyện/Thành phó</option>');
+            CommuneSelect.empty().append('<option value="">Chọn Xã,phường</option>');
+            HamletSelect.empty().append('<option value="">Chọn Thôn xóm</option>');
+            updateaddressinput();
+            DistrictSelect.trigger('data-loaded');
+        });
+    }
+    ProvinceSelect.on('change', function() {
+        const selectedValue = $(this).val();
+        updateDistrictSelect(selectedValue);
+    });
+    function updateCommuneSelect(selectedValue){
+        $.get(`/Api/Commune/Getinformation/${selectedValue}`, function(data) {
+            CommuneSelect.empty().append('<option value="">Chọn Xã,phường</option>');
+            data.forEach(function(dept) {
+                CommuneSelect.append(`<option value="${dept.communeid}">${dept.name}</option>`);
+            });
+            HamletSelect.empty().append('<option value="">Chọn Thôn xóm</option>');
+            updateaddressinput();
+            CommuneSelect.trigger('data-loaded');
+        }).fail(function(xhr, status, error) {
+            CommuneSelect.empty().append('<option value="">Chọn Xã,phường</option>');
+            HamletSelect.empty().append('<option value="">Chọn Thôn xóm</option>');
+            updateaddressinput();
+            CommuneSelect.trigger('data-loaded');
+        });
+    }
+    DistrictSelect.on('change', function() {
+        const selectedValue = $(this).val();
+        updateCommuneSelect(selectedValue);
+    });
+    function updateHamletSelect(selectedValue){
+        $.get(`/Api/Hamlet/Getinformation/${selectedValue}`, function(data) {
+            HamletSelect.empty().append('<option value="">Chọn Thôn xóm</option>');
+            data.forEach(function(dept) {
+                HamletSelect.append(`<option value="${dept.hamletid}">${dept.name}</option>`);
+            });
+            updateaddressinput();
+            HamletSelect.trigger('data-loaded');
+        }).fail(function(xhr, status, error) {
+            HamletSelect.empty().append('<option value="">Chọn Thôn xóm</option>');
+            updateaddressinput();
+            HamletSelect.trigger('data-loaded');
+        });
+    }
+    CommuneSelect.on('change', function() {
+        const selectedValue = $(this).val();
+        updateHamletSelect(selectedValue);
+    });
+    HamletSelect.on('change', function() {
+        updateaddressinput();
+    });
+    $(document).ready(function() {
+        const PersonalidInput=$('#PersonalidInput').val();
+        $.get(`/Api/Patient/Getinformation/${PersonalidInput}`, function(data) {
+            $("#FullnameInput").val(data.fullname);
+            ProvinceSelect.val(data.provinceid).trigger('change');
+            DistrictSelect.one('data-loaded', function () {
+                console.log("hehe");
+                DistrictSelect.val(data.districtid).trigger('change');
+                CommuneSelect.one('data-loaded', function () {
+                    CommuneSelect.val(data.communeid).trigger('change');
+                    HamletSelect.one('data-loaded', function () {
+                        HamletSelect.val(data.hamletid).trigger('change');
+                    });
+                });
+            });
+            $('#EthnicgroupSelect').val(data.ethnicid);
+            $('#GenderSelect').val(data.gender == true ? 'True' : 'False');
+            $('#PhoneInput').val(data.phone);
+            $('#EmailInput').val(data.email);
+            $('#PatientidInput').val(data.patientid);
+        }).fail(function(xhr, status, error) {
+             $select.empty().append('<option value="">Chọn Thôn xóm</option>');
+        });
+    });
+</script>

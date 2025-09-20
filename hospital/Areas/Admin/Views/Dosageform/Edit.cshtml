@@ -1,0 +1,23 @@
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@using hospital.Models;
+@model Tbldosageform
+<div class="d-flex mb-1">
+    <a href="/Admin/Dosageform" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Chinh sửa dạng bào chế</h3>
+</div>
+<form action="/Admin/Dosageform/Edit" method="post" class="pb-2" id="myform" >
+    <div class="col">
+         <div class="py-1 d-none">
+            <input class="form-control border-primary" value="@Model.Dosageformid" type="text" name="Dosageformid" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Tên dạng bào chế</label>
+            <input class="form-control border-primary" value="@Model.Dosageformname" type="text" name="Dosageformname" id="">
+        </div>
+        <div class="py-1 d-flex flex">
+            <button  type="submit" class="btn btn-primary ms-auto" >Cập nhật</button>
+        </div>
+    </div>
+</form>

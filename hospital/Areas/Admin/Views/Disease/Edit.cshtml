@@ -1,0 +1,36 @@
+@using hospital.Models
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    List<Tbldiseasegroup> diseasegroups=ViewBag.diseasegroups;
+}
+@model Tbldisease 
+<div class="d-flex mb-1">
+    <a href="/Admin/Disease" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Chỉnh sửa bệnh</h3>
+</div>
+<form action="/Admin/Disease/Edit" method="post" id="myform" class="pb-2">
+    <div class="col">
+        <input type="hidden" value="@Model.Diseaseid" name="Diseaseid">
+        <div class="py-1">
+            <label for="" class="fw-bold">Tên bệnh</label>
+            <input class="form-control border-primary" type="text" value="@Model.Diseasename" name="Diseasename" id="">
+        </div>
+         <div class="py-1">
+            <label for="" class="fw-bold">Nhóm bệnh</label>
+            <select class="form-select border-primary" name="Diseasegroupid" aria-label="Default select example">
+                <option selected>--</option>
+                @foreach(var item in diseasegroups){
+                    if(item.Diseasegroupid==@Model.Diseasegroup?.Diseasegroupid){
+                        <option selected value="@item.Diseasegroupid">@item.Name (@Html.Raw(item.Description))</option>
+                    }else{
+                         <option value="@item.Diseasegroupid">@item.Name (@Html.Raw(item.Description))</option>
+                    }
+                    
+                }
+            </select>
+        </div>
+        <div class="py-1 d-flex flex">
+            <button type="submit" class="btn btn-primary ms-auto" >Cặp nhật</button>
+        </div>
+    </div>
+</form>

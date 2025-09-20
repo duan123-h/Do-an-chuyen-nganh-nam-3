@@ -1,0 +1,14 @@
+﻿@using System.Globalization
+@using hospital.Models
+@{
+    Layout = "~/Areas/His/Views/Shared/_Layout.cshtml";
+}
+@model Tbloutpatientclinic
+ <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg" style="width: 100%; max-width: 400px;">
+      <div class="card-body text-center">
+        <h1 class="card-title mb-4">Chào mừng bác sĩ</h1>
+        <p id="doctor-name" class="fs-4 text-primary">Chào bác sĩ bạn đang làm việc tại phòng<span class="fw-bold"> @Model?.Name</span>!</p>
+      </div>
+    </div>
+  </div>

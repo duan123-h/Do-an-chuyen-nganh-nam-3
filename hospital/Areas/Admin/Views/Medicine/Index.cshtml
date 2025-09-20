@@ -1,0 +1,77 @@
+﻿
+@using System.Globalization
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model List<hospital.Models.Tblmedicine>
+<h3>Quản lý thuốc</h3>
+<div class="d-sm-flex flex-row d-block align-items-center">
+    <form action="" method="get" class="d-flex flex-row align-items-center">
+        <input name="search" type="search" class="form-control border-dark me-2" style="width: 250px;"
+            id="exampleFormControlInput1" placeholder="id name....">
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-search"></i></button>
+        <a href="/Admin/Medicine" class="btn btn-primary ms-2"><i class="fa-solid fa-rotate-right"></i></a>
+    </form>
+    <a href="/Admin/Medicine/Create" class="btn btn-success mx-0 my-2 ms-sm-auto text-nowrap"><i class="fa-solid fa-plus me-2"></i>Thêm</a>
+</div>
+<div class="table-responsive">
+    <table class="table" style="width: 100%;">
+        <thead class="border-bottom-2 border-dark">
+            <tr>
+                <th scope="col" style="width: 100px;min-width: 100px;">Mã thuốc</th>
+                <th scope="col">Tên thuốc</th>
+                <th scope="col">Hoạt chất</th>
+                <th scope="col">Dạng bào chế</th>
+                <th scope="col">Chỉ định</th>
+                <th scope="col">Liều dùng</th>
+                <th scope="col">Chống chỉ định</th>
+                <th scope="col">Thận trọng</th>
+                <th scope="col">Thai kỳ & Cho con bú</th>
+                <th scope="col">Ảnh hưởng khi lái xe/máy</th>
+                <th scope="col">Tương tác thuốc</th>
+                <th scope="col">Tác dụng phụ</th>
+                <th scope="col">Xử trí khi quá liều</th>
+                <th scope="col">Quy cách đóng gói</th>
+                <th scope="col">Bảo quản</th>
+                <th scope="col">Hạn sử dụng</th>
+                <th scope="col">Tiêu chuẩn chất lượng</th>
+                <th scope="col">Nhà sản xuất</th>
+                <th scope="col">Địa chỉ sản xuất</th>
+                <th scope="col">Chức năng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th class="align-middle" scope="row">@item.Medicineid</th>
+                    <td class="align-middle">@item.Name</td>
+                    <td class="align-middle">@item.Activeingredients</td>
+                    <td class="align-middle">@item.Dosageform?.Dosageformname</td>
+                    <td class="align-middle">@item.Indications</td>
+                    <td class="align-middle">@item.Dosage</td>
+                    <td class="align-middle">@item.Contraindications</td>
+                    <td class="align-middle">@item.Precautions</td>
+                    <td class="align-middle">@item.Pregnancybreastfeeding</td>
+                    <td class="align-middle">@item.Drivingmachineuse</td>
+                    <td class="align-middle">@item.Interactions</td>
+                    <td class="align-middle">@item.Sideeffects</td>
+                    <td class="align-middle">@item.Overdosetreatment</td>
+                    <td class="align-middle">@item.Packaging</td>
+                    <td class="align-middle">@item.Storageconditions</td>
+                    <td class="align-middle">@item.Expirationdate.ToString("dd/MM/yyyy")</td>
+                    <td class="align-middle">@item.Qualitystandards</td>
+                    <td class="align-middle">@item.Manufacturername</td>
+                    <td class="align-middle">@item.Manufactureraddress</td>
+
+                    <td class="align-middle" style="min-width: 120px; width: 120px;">
+                        <a href="/Admin/Medicine/Edit/@item.Medicineid" class="btn btn-primary mx-1 px-2 py-1"><i class="fa-regular fa-edit fs-6"></i></a>
+                        <a href="/Admin/Medicine/Delete/@item.Medicineid" class="btn btn-danger mx-1 px-2 py-1"><i
+                                class="fa-regular fa-trash-can fs-6"></i></a>
+                       
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

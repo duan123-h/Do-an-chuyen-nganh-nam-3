@@ -1,0 +1,237 @@
+﻿@using System.Globalization
+@using hospital.Models
+@{
+    Layout = "~/Areas/His/Views/Shared/_Layout.cshtml";
+    List<Tbldisease> diseases=ViewBag.diseases;
+    List<Tblmedicine> medicines= ViewBag.medicines;
+    Tblprescription prescriptions=ViewBag.prescriptions;
+}
+@model Tblmedicalexamination
+<div class="d-flex mb-1">
+    <a class="btn btn-primary me-2" href="/His/Patienttreatment/index/@Model.Medicalexaminationid"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Chỉ định đơn thuốc</h3>
+</div>
+<div class="d-flex">
+    <div class="col-6 pe-2">
+        <div class="d-flex  mb-3">
+            <label for="" class="text-nowrap"  style="min-width:180px;">Chuẩn đoán ban đầu</label>
+            <textarea disabled class="form-control border-primary " name="diagnosis">@Model?.Diagnosis</textarea>
+        </div> 
+        <div class="d-flex  mb-3">
+            <div class="py-1 pe-2 col-12 d-flex">
+                <label for="" class="text-nowrap"  style="min-width:180px;">Bệnh</label>
+                <select disabled style="width: 150px;" class="form-select border-primary"  name="Diseaseid" id="DiseaseidSelect" aria-label="Default select example">
+                    <option value=""></option>
+                    @foreach(var item in diseases){
+                        if(Model?.Diseaseid==item?.Diseaseid){
+                            <option selected value="@item?.Diseaseid">@item?.Diseasename</option>
+                            continue;
+                        }
+                        <option value="@item?.Diseaseid">@item?.Diseasename</option>
+                    }
+                </select>
+                <input disabled class="form-control border-primary"  value="@Model?.Diseasename" type="text"name="Diseasename" id="DiseasenameInput">
+            </div>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="d-flex">
+            <div class="py-1 pe-2 col-6 d-flex">
+                <label for="" class=" me-2 text-nowrap" style="min-width:130px;" >Mã bệnh nhân</label>
+                <input class="form-control border-primary" disabled  value="@Model?.Outpatientregistration?.Patientid" type="text"
+                    name="Fullname" id="FullnameInput">
+            </div>
+            <div class="py-1 pe-2 col-6 d-flex">
+                <label for="" class=" me-2 text-nowrap" style="min-width:130px;" >Ngày sinh</label>
+                <input class="form-control border-primary" disabled 
+                    value="@Model?.Outpatientregistration?.Patient?.Dateofbirth?.ToString("yyyy-MM-dd")" type="date"
+                    name="dateofbirth" id="dateofbirthInput">
+            </div>
+        </div>
+        <div class="d-flex">
+            <div class="py-1 pe-2 col-6 d-flex">
+                <label for="" class=" me-2 text-nowrap" style="min-width:130px;" >Họ tên</label>
+                <input class="form-control border-primary" disabled  value="@Model?.Outpatientregistration?.Patient?.Fullname" type="text"
+                    name="Fullname" id="FullnameInput">
+            </div>
+        </div>
+    </div>
+</div>
+<form action="/His/Patienttreatment/Dischargeprescription/?Treatmenttypeid=@ViewBag.Treatmenttypeid&&Redirecurl=@(Context.Request.Path.ToString()+ Context.Request.QueryString)" method="post">
+    <input type="hidden" value="@Model?.Medicalexaminationid" name="Medicalexaminationid">
+    <div class="py-1 d-flex" style="width: 500px;">
+        <label style="min-width:180px;" for="" class="">Ngày Cấp</label>
+        <input class="form-control border-primary" value="@(prescriptions?.Prescriptiondate?.ToString("yyyy-MM-dd"))" type="date" name="prescriptiondate" id="prescriptiondateInput">
+    </div>
+    <div class="d-flex  py-1">
+        <label for="" class="text-nowrap"  style="min-width:180px;">Lời dặn của bác sĩ</label>
+        <textarea class="form-control border-primary " name="doctoradvice">@(prescriptions?.Doctoradvice)</textarea>
+    </div> 
+    <h2>Danh sách thuốc cần cấp</h2>
+    <div class="row">
+            <!-- Các trường nhập liệu nằm trong cùng một row -->
+        <div class="col-12">
+            <div class="d-flex">
+                <!-- Cột cho mỗi trường nhập liệu -->
+                <div class="form-group col-md-2">
+                    <label for="medicine">Chọn thuốc</label>
+                    <select class="form-control" id="medicine">
+                        <option value="">Chọn thuốc</option>
+                        @foreach(var item in medicines){
+                            <option value="@item.Medicineid">@item.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="days">Số ngày</label>
+                    <input type="number" class="form-control" id="days" placeholder="Nhập số ngày">
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="morning">Sáng</label>
+                    <input type="number" class="form-control" id="morning" placeholder="Số thuốc sáng">
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="noon">Trưa</label>
+                    <input type="number" class="form-control" id="noon" placeholder="Số thuốc trưa">
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="afternoon">Chiều</label>
+                    <input type="number" class="form-control" id="afternoon" placeholder="Số thuốc chiều">
+                </div>
+                <div class="form-group col-md-2">
+                    <label for="evening">Tối</label>
+                    <input type="number" class="form-control" id="evening" placeholder="Số thuốc tối">
+                </div>
+            </div>
+            <button type="button" id="addMedicine" class="btn btn-primary mt-3">Thêm vào danh sách</button>
+        </div>
+    </div>
+
+    <!-- Danh sách thuốc -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3>Danh sách thuốc</h3>
+            <table class="table table-bordered" id="medicineList">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Thuốc</th>
+                        <th>Số ngày</th>
+                        <th>Sáng</th>
+                        <th>Trưa</th>
+                        <th>Chiều</th>
+                        <th>Tối</th>
+                        <th>Liều dùng</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                    <tbody>
+                        @if(prescriptions?.Tblprescriptiondetails.Count()>0){
+                            int stt =1;
+                            @foreach(var item in prescriptions.Tblprescriptiondetails){
+                                <tr>
+                                    <td>@stt</td>
+                                    <td>@item?.Medicine?.Name</td>
+                                    <td class="d-none"><input name="[@(stt-1)].medicineid" type="hidden" class="medicineid" value="@item?.Medicineid" /></td>
+                                    <td><input style="width: 50px;" type="number" class="form-control days" value="@(item?.Quantity/(item?.Morningdose.GetValueOrDefault()+item?.Noondose.GetValueOrDefault()+item?.Afternoondose.GetValueOrDefault()+item?.Eveningdose.GetValueOrDefault()))" /></td>
+                                    <td><input name="[@(stt-1)].morningdose" style="width: 50px;" type="number" class="form-control morning" value="@item?.Morningdose" /></td>
+                                    <td><input name="[@(stt-1)].noondose" style="width: 50px;" type="number" class="form-control noon" value="@item?.Noondose" /></td>
+                                    <td><input name="[@(stt-1)].afternoondose" style="width: 50px;" type="number" class="form-control afternoon" value="@item?.Afternoondose" /></td>
+                                    <td><input name="[@(stt-1)].eveningdose" style="width: 50px;" type="number" class="form-control evening" value="@item?.Eveningdose" /></td>
+                                    <td><textarea name="[@(stt-1)].usageinstructions" class="form-control dose" rows="3">@item?.Usageinstructions</textarea></td>
+                                    <td class="d-none"><input name="[@(stt-1)].quantity" type="hidden" class="total-medicine" value="@item?.Quantity" /></td>
+                                    <td><button class="btn btn-danger deleteRow">Xóa</button></td>
+                                </tr>
+                                stt++;
+                            }
+                        }
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="py-1 d-flex justify-content-center"></div>
+        <button type="submit" class="btn btn-primary me-2">Lưu</a>
+    </div>
+</form>
+    <!-- Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Hàm thêm thuốc vào bảng
+            $("#addMedicine").click(function () {
+                var days = $("#days").val();
+                var medicine = $("#medicine").find('option:selected').text();
+                var medicineid = $("#medicine").find('option:selected').val();
+                var morning = $("#morning").val();
+                var noon = $("#noon").val();
+                var afternoon = $("#afternoon").val();
+                var evening = $("#evening").val();
+
+                if (days && medicine && (morning || noon || afternoon || evening)) {
+                    var rowNumber = $("#medicineList tbody tr").length + 1;
+
+                    var newRow = `<tr>
+                        <td>${rowNumber}</td>
+                        <td>${medicine}</td>
+                        <td class="d-none"><input name="[${rowNumber-1}].medicineid" type="hidden" class="medicineid" value="${medicineid}" /></td>
+                        <td><input style="width: 50px;" type="number" class="form-control days" value="${days}" /></td>
+                        <td><input name="[${rowNumber-1}].morningdose" style="width: 50px;" type="number" class="form-control morning" value="${morning}" /></td>
+                        <td><input name="[${rowNumber-1}].noondose" style="width: 50px;" type="number" class="form-control noon" value="${noon}" /></td>
+                        <td><input name="[${rowNumber-1}].afternoondose" style="width: 50px;" type="number" class="form-control afternoon" value="${afternoon}" /></td>
+                        <td><input name="[${rowNumber-1}].eveningdose" style="width: 50px;" type="number" class="form-control evening" value="${evening}" /></td>
+                        <td><textarea name="[${rowNumber-1}].usageinstructions" class="form-control dose" rows="3"></textarea></td>
+                        <td class="d-none"><input name="[${rowNumber-1}].quantity" type="hidden" class="total-medicine" value="0" /></td>
+                        <td><button class="btn btn-danger deleteRow">Xóa</button></td>
+                    </tr>`;
+
+                    $("#medicineList tbody").append(newRow);
+                    updateDose(rowNumber);
+
+                    // Reset form inputs
+                    $("#days, #medicine, #morning, #noon, #afternoon, #evening").val("");
+                } else {
+                    alert("Vui lòng nhập đầy đủ thông tin!");
+                }
+            });
+
+            // Hàm xóa dòng thuốc
+            $(document).on("click", ".deleteRow", function () {
+                $(this).closest("tr").remove();
+
+                // Cập nhật lại STT
+                $("#medicineList tbody tr").each(function (index) {
+                    $(this).find("td:first").text(index + 1);
+                });
+            });
+            function updateDose(rowNumber) {
+                var row = $("#medicineList tbody tr").eq(rowNumber - 1); // Lấy dòng tương ứng
+                var morning = parseInt(row.find(".morning").val()) || 0;
+                var noon = parseInt(row.find(".noon").val()) || 0;
+                var afternoon = parseInt(row.find(".afternoon").val()) || 0;
+                var evening = parseInt(row.find(".evening").val()) || 0;
+                var days = parseInt(row.find(".days").val()) || 0;
+                // Tạo chuỗi liều dùng
+                var doseText = "Ngày " + (morning + noon + afternoon + evening) + " viên: ";
+                var doses = [];
+
+                if (morning > 0) doses.push("sáng viên " + morning);
+                if (noon > 0) doses.push( "trưa viên "+noon);
+                if (afternoon > 0) doses.push("chiều viên "+afternoon);
+                if (evening > 0) doses.push("viên tối "+evening);
+
+                doseText += doses.join(", ");
+                row.find(".dose").text(doseText);
+                var totalMedicine = (morning + noon + afternoon + evening) * days;
+                row.find(".total-medicine").val(totalMedicine);
+            };
+             $(document).on("input", ".morning, .noon, .afternoon, .evening, .days", function () {
+                var row = $(this).closest("tr");
+                updateDose(row.index() + 1);
+            });
+        });
+    </script>
+<script>
+    $("#DiseaseidSelect").change(function(){
+        $("#DiseasenameInput").val($("#DiseaseidSelect").find('option:selected').text());
+    });
+</script>

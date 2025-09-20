@@ -1,0 +1,99 @@
+﻿@* 
+@using System.Globalization
+@using DO_AN_WEB_THUE_SACH.Database
+@{
+    TblRentalRecord rental=ViewBag.Rental;
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model List<TblRentalDetail>
+<div class="d-flex mb-1">
+    <a href="/Admin/Rental" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Chi tiết đơn thuê sách(đã xác thực)</h3>
+</div>
+<div class="row" style="pointer-events: none; opacity: 0.9;">
+    <div class="col-6">
+        <div class="py-1">
+            <label for="" class="fw-bold">Tên người tạo</label>
+            <input class="form-control border-primary" value="@rental.CreateUser.Name" type="text" name="Name" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Khách hàng</label>
+            <input class="form-control border-primary" value="@rental.User.Name" type="text" name="Name" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Mã Khách hàng</label>
+            <input class="form-control border-primary" value="@rental.UserId" type="text" name="Name" id="">
+        </div>
+    </div>
+    <div class="col-6" >
+        <div class="py-1">
+            <label for="" class="fw-bold">Ngày yêu cầu</label>
+            <input class="form-control border-primary" value="@rental.CreateDate?.ToString("hh:mm:ss dd/MM/yyyy")" type="text" name="Name" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Tổng Số sách</label>
+            <input class="form-control border-primary" value="@rental.TblRentalDetails.Where(m=>m.IsActive==true).Sum(m=>m.Quantity)" type="text" name="Name" id="">
+        </div>
+        <div class="py-1 disabled">
+            <label for="" class="fw-bold">Mã đơn</label>
+            <input class="form-control border-primary " value="@rental.RentalRecordId" type="text" name="Name" id="">
+        </div>
+    </div>
+</div>
+<form action="/Admin/Rental/Return/" method="post" class="table-responsive">
+    <table class="table" style="width: 100%;">
+        <thead class="border-bottom-2 border-dark">
+            <tr>
+                <th scope="col"></th>
+                <th scope="col" style="width: 100px;min-width: 100px;">Mã sách</th>
+                <th scope="col">Tên sách</th>
+                <th scope="col">Số lượng</th>
+                <th scope="col">Gói thuê</th>
+                <th scope="col">Ngày hết hạn</th>
+                <th scope="col">Ngày Trả</th>
+                <th scope="col">Số ngày quá hạn</th>
+                <th scope="col">Tiền phạt</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Đơn giá</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th class="align-middle" scope="row">
+                        @if(!item.TblReturns.Any(r=>r.RentalDetailId==item.RentalDetailId)){
+                            <input value="@item.RentalDetailId" name="RentalDetailId" type="checkbox" class="form-check-input border-primary">
+                        }           
+                    </th>
+                    <td class="align-middle">@item.BookId</td>
+                    <td class="align-middle" style="min-width: 250px;">@item.Book.Title</td>
+                    <td class="align-middle">@item.Quantity</td>
+                    <td class="align-middle">@item.Package!.Name</td>
+                    <td class="align-middle">@item.ExpirationDate?.ToString("dd/MM/yyyy")</td>
+                    <td class="align-middle">@item.TblReturns.FirstOrDefault(r=>r.RentalDetailId==item.RentalDetailId)?.ReturnDate.ToString("dd/MM/yyyy")</td>
+                    <td class="align-middle">@item.TblReturns.FirstOrDefault(r=>r.RentalDetailId==item.RentalDetailId)?.LateDays</td>
+                    <td class="align-middle">@item.TblReturns.FirstOrDefault(r=>r.RentalDetailId==item.RentalDetailId)?.FineAmount?.ToString("C0", new CultureInfo("vi-VN"))</td>
+                    @if(item.Package.DurationMonths==null){
+                        <td class="align-middle fw-bold ">Vĩnh viễn</td>
+                    }
+                    else if(!item.TblReturns.Any(r=>r.RentalDetailId==item.RentalDetailId)&&DateTime.Now.Date>item.ExpirationDate!.Value.Date){
+                        <td class="align-middle fw-bold text-danger">Quá hạn</td>
+                    }
+                    else if(!item.TblReturns.Any(r=>r.RentalDetailId==item.RentalDetailId)){
+                        <td class="align-middle fw-bold text-danger">Chưa trả</td>
+                    }
+                    else if(item.TblReturns.Any(r=>r.RentalDetailId==item.RentalDetailId)&&item.ExpirationDate!.Value.Date<@item.TblReturns.FirstOrDefault(r=>r.RentalDetailId==item.RentalDetailId)?.ReturnDate.Date){
+                        <td class="align-middle fw-bold text-warning">Trả quá hạn</td>
+                    }else{
+                        <td class="align-middle fw-bold text-success">Đã trả</td>
+                    }
+                    <td class="align-middle">@item.TotalAmount?.ToString("C0", new CultureInfo("vi-VN"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="py-1 d-flex flex">
+        <button  type="submit" class="btn btn-primary ms-auto">Trả sách</button>
+    </div>
+</form> *@

@@ -1,0 +1,97 @@
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model List<hospital.Models.Tbldosageform>
+<div class="d-flex mb-1">
+    <a href="/Admin/Medicine" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Thêm mới thuốc</h3>
+</div>
+<form action="" method="post" id="myform" class="row pb-2">
+    <div class="col-12 col-md-6">
+        <div class="py-1">
+            <label class="fw-bold">Tên thuốc</label>
+            <input class="form-control border-primary" type="text" name="Name" required>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Thành phần hoạt chất</label>
+            <textarea class="form-control border-primary" name="ActiveIngredients" required></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Dạng bào chế</label>
+            <select class="form-select border-primary" name="DosageFormID" required>
+                <option selected>-- Chọn dạng bào chế --</option>
+                @foreach (var form in Model)
+                {
+                    <option value="@form.Dosageformid">@form.Dosageformname</option>
+                }
+            </select>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Chỉ định</label>
+            <textarea class="form-control border-primary" name="Indications" required></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Liều dùng</label>
+            <textarea class="form-control border-primary" name="Dosage" required></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Chống chỉ định</label>
+            <textarea class="form-control border-primary" name="Contraindications"></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Thận trọng</label>
+            <textarea class="form-control border-primary" name="Precautions"></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Mang thai & cho con bú</label>
+            <textarea class="form-control border-primary" name="PregnancyBreastfeeding"></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Lái xe & vận hành máy</label>
+            <textarea class="form-control border-primary" name="DrivingMachineUse"></textarea>
+        </div>
+    </div>
+
+    <!-- Cột phải -->
+    <div class="col-12 col-md-6">
+        <div class="py-1">
+            <label class="fw-bold">Tương tác thuốc</label>
+            <textarea class="form-control border-primary" name="Interactions"></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Tác dụng phụ</label>
+            <textarea class="form-control border-primary" name="SideEffects"></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Xử trí khi quá liều</label>
+            <textarea class="form-control border-primary" name="OverdoseTreatment"></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Đóng gói</label>
+            <input class="form-control border-primary" type="text" name="Packaging">
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Điều kiện bảo quản</label>
+            <textarea class="form-control border-primary" name="StorageConditions"></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Ngày hết hạn</label>
+            <input class="form-control border-primary" type="date" name="ExpirationDate" required>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Tiêu chuẩn chất lượng</label>
+            <textarea class="form-control border-primary" name="QualityStandards"></textarea>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Tên nhà sản xuất</label>
+            <input class="form-control border-primary" type="text" name="ManufacturerName" required>
+        </div>
+        <div class="py-1">
+            <label class="fw-bold">Địa chỉ nhà sản xuất</label>
+            <textarea class="form-control border-primary" name="ManufacturerAddress" required></textarea>
+        </div>
+        <div class="py-1 d-flex">
+            <button type="submit" class="btn btn-primary ms-auto" >Thêm</button>
+        </div>
+    </div>
+</form>

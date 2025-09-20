@@ -1,0 +1,28 @@
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@using hospital.Models
+@model Tbldepartment
+<div class="d-flex mb-1">
+    <a href="/Admin/Department" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Chinh sửa khoa</h3>
+</div>
+<form action="/Admin/Department/Edit" method="post" class="pb-2" id="myform" onsubmit="false">
+    <div class="col">
+         <div class="py-1 d-none">
+            <input class="form-control border-primary" value="@Model.Departmentid" type="text" name="Departmentid" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Tên khoa</label>
+            <input class="form-control border-primary" value="@Model.Name" type="text" name="Name" id="">
+        </div>
+         <div class="py-1 d-flex flex-column">
+            <label for="" class="fw-bold">Mô tả ngắn</label>
+            <div id="editor">@Html.Raw(Model.Description)</div>
+            <textarea style="height: 200px; display: none;" name="Description" id="textarea"></textarea>
+        </div>
+        <div class="py-1 d-flex flex">
+            <button  type="button" class="btn btn-primary ms-auto" onclick="sumbitform()">Cập nhật</button>
+        </div>
+    </div>
+</form>

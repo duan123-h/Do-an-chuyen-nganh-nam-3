@@ -1,0 +1,60 @@
+﻿@using hospital.Utilities
+@{
+    ViewData["Title"] = "Home Page";
+    Functions functions=new Functions();
+    List<Tbldepartment> department=ViewBag.departments;
+}
+@model List<hospital.Models.Tbldoctor>
+<h2 class="mt-4">Đội ngũ bác sĩ chuyên khoa</h2>
+<div class="d-flex mt-4 align-items-start">
+    <div class="flex-shrink-0 d-none d-lg-block" style="border-radius: 20px;width:340px;">
+            <div class="accordion accordion-flush " id="accordionFlushExample" >
+                <div class="accordion-item ">
+                    <h2 class="accordion-header" id="flush-headingOne">
+                        <div style="background: #f5f5f5;"  class="accordion-button collapsed fs-5 " type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                            Chuyên khoa
+                        </div>
+                    </h2>
+                    <div  id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                        <ul   class="list-group list-group-flush">
+                                <li style="background: #f5f5f5;"  class="list-group-item fs-6 border-0"><a class="nav-link text-dark" href="/doctor">Tất cả</a></li>
+                            @foreach(var i in department){
+                                <li style="background: #f5f5f5;"  class="list-group-item fs-6 border-0 "><a class="nav-link text-dark" href="/doctor/?department=@i.Departmentid">@i.Name</a></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        @* @foreach (var i in department){
+            <div class="d-flex bd-highlight">
+                <div class="p-2 flex-shrink-0 bd-highlight">
+                    <a class="position-relative" href="/movie/{{$item->alias}}/{{$item->movieid}}">
+                        <img class="mx-auto img-fluid" style="width: 100px;aspect-ratio: 9 / 12;object-fit: cover;display: block;border-radius: 10px;" src="{{$item->image}}" alt="...">
+                    </a>    
+                </div>
+                <div class="p-2 w-100 bd-highlight">
+                    <h3 class="ps-2 fs-5 text-white mb-0 pt-3"><b>{{$item->title}}</b></h3>
+                </div>
+            </div>
+        } *@
+    </div>
+    <div class="container-fluid me-lg-3">
+        <div class="px-4 row mb-3 " style="border-radius: 20px;">
+            <h3 class="ps-2 fs-4 text-dark-50 mb-3"><b>Tất cả @Model.Count() bác sĩ chuyên khoa</b></h3>
+            @foreach (var item in Model){
+                <div class="card col-6 col-sm-6 col-md-6 col-lg-4 col-xl-3" style="background: none;border: none;">
+                    <a class="position-relative" href="/doctor/@(functions.ConverLink(item.Fullname+' '+item.Doctorid))">
+                        <img src="@item.Avartar" style="aspect-ratio: 9 / 12;object-fit: cover;display: block;border-radius: 10px;" class="card-img-top" alt="...">
+                        @* <b style="left: 4px; top: 4px;" class="position-absolute badge bg-secondary">Tập {{$item->tblepisodes->count()}}/{{$item->expectedepisodes}}</b> *@
+                    </a>
+                    <div class="card-body px-0">
+                        <a class="nav-link text-dark p-0" href="/movie/{{$item->alias}}/{{$item->movieid}}">
+                            <h5 class="card-title fw-bold">@item.Fullname</h5>
+                        </a>
+                        <p class="fs-6">@item.Specialization</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@model List<hospital.Models.Tblblog>
+<h3>Quản lý sách</h3>
+<div class="d-sm-flex flex-row d-block align-items-center">
+    <form action="" method="get" class="d-flex flex-row align-items-center">
+        <input name="search" type="text" class="form-control border-dark me-2" style="width: 250px;"
+            id="exampleFormControlInput1" placeholder="name@example.com">
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-search"></i></button>
+        <a href="/Admin/Blog" class="btn btn-primary ms-2"><i class="fa-solid fa-rotate-right"></i></a>
+    </form>
+    <a href="/Admin/Blog/Create" class="btn btn-success mx-0 my-2 ms-sm-auto text-nowrap"><i class="fa-solid fa-plus me-2"></i>Thêm</a>
+</div>
+<div class="table-responsive">
+    <table class="table " style="width: 100%;">
+        <thead class="border-bottom-2 border-dark">
+            <tr>
+                <th scope="col">Mã Blog</th>
+                <th scope="col">Ảnh</th>
+                <th scope="col">Tiêu đề</th>
+                <th scope="col">Người đăng bài</th>
+                <th scope="col">Ngày đăng bài</th>
+                <th scope="col">Người viết bài</th>
+                <th scope="col">Người sửa bài</th>
+                <th scope="col">Ngày sửa</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Chức năng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th class="align-middle">@item.Blogid</th>
+                    <td class="align-middle"><img class="img-fluid" style="min-width: 100px;max-width: 100px" src="@item.Image" alt=""></td>
+                    <td class="align-middle">@item.Title</td>
+                    <td class="align-middle">@item.User?.Name</td>
+                    <td class="align-middle">@item.Createddate?.ToString("dd/MM/yyyy")</td>
+                    <td class="align-middle">@item.Createdby</td>
+                    <td class="align-middle">@item.Modifiedby</td>
+                    <td class="align-middle">@item.Modifieddate?.ToString("dd/MM/yyyy")</td>
+                    <td class="align-middle">
+                        <div class="fs-7 my-1 p-2  badge @(item.Isactive==true?" bg-success ":"text-dark badge bg-warning")">@(item.Isactive==true?"Hiện":"Ẩn")</div>
+                    </td>
+                    <td class="align-middle" style="min-width: 160px; width: 160px;">
+                        <a href="/Admin/Blog/Isactive/@item.Blogid" class="btn @(item.Isactive==true?"btn-warning ":"btn-success ") mx-1 px-2 py-1"><i
+                                class="fa-regular @(item.Isactive==true?"fa-eye-slash ":"fa-eye ") fs-6"></i></a>
+                        <a href="/Admin/Blog/Edit/@item.Blogid" class="btn btn-primary mx-1 px-2 py-1"><i class="fa-regular fa-edit fs-6"></i></a>
+                        <a href="/Admin/Blog/Delete/@item.Blogid" class="btn btn-danger mx-1 px-2 py-1"><i
+                                class="fa-regular fa-trash-can fs-6"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

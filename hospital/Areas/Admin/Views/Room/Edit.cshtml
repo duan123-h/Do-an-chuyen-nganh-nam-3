@@ -1,0 +1,68 @@
+@using hospital.Models
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    List<Tbldepartment> departments=ViewBag.departments;
+    List<Tblroomtype> roomtypes=ViewBag.roomtypes;
+}
+@model  Tblroom
+<div class="d-flex mb-1">
+    <a href="/Admin/Room" class="btn btn-primary me-2"><i class="fa-solid fa-left-long"></i></a>
+    <h3 class="m-0">Chỉnh sửa phòng điều trị </h3>
+</div>
+<form action="/Admin/Room/Edit" method="post" id="myform" class="pb-2">
+    <div class="col">
+        <input type="hidden" value="@Model.Roomid" name="Roomid">
+        <div class="py-1">
+            <label for="" class="fw-bold">Số phòng</label>
+            <input class="form-control border-primary" type="text" value="@Model.Roomnumber" name="Roomnumber" id="">
+        </div>
+         <div class="py-1">
+            <label for="" class="fw-bold">Hạng phòng</label>
+            <select class="form-select border-primary" name="Roomtypeid" aria-label="Default select example">
+                <option selected>--</option>
+                @foreach(var item in roomtypes){
+                    if(item.Roomtypeid==@Model.Roomtype?.Roomtypeid){
+                        <option selected value="@item.Roomtypeid">@item.Name</option>
+                    }else{
+                         <option value="@item.Roomtypeid">@item.Name</option>
+                    }
+                    
+                }
+            </select>
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Khoa</label>
+            <select class="form-select border-primary" name="Departmentid" aria-label="Default select example">
+                <option selected>--</option>
+                @foreach(var item in departments){
+                    if(item.Departmentid==@Model.Department?.Departmentid){
+                        <option selected value="@item.Departmentid">@item.Name</option>
+                    }else{
+                         <option value="@item.Departmentid">@item.Name</option>
+                    }
+                    
+                }
+            </select>
+        </div>
+         <div class="py-1">
+            <label for="" class="fw-bold">Sức chứa</label>
+            <input class="form-control border-primary" type="number" value="@Model.Capacity" name="Capacity" id="">
+        </div>
+        <div class="py-1">
+            <label for="" class="fw-bold">Trạng thái</label>
+            <select class="form-select border-primary" name="Isactive" aria-label="Default select example">
+                @if(Model.Isactive==true){
+                    <option selected value="True">Hiện</option>
+                    <option value="false">Ẩn</option>
+                }else{
+                    <option value="True">Hiện</option>
+                    <option selected value="false">Ẩn</option>
+                }
+                
+            </select>
+        </div>
+        <div class="py-1 d-flex flex">
+            <button type="submit" class="btn btn-primary ms-auto">Cặp nhật</button>
+        </div>
+    </div>
+</form>

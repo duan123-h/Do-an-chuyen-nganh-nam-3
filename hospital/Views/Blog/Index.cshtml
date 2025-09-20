@@ -1,0 +1,39 @@
+﻿@using hospital.Utilities
+@{
+    ViewData["Title"] = "Home Page";
+    Functions functions = new Functions();
+}
+@model List<hospital.Models.Tblblog>
+<h2 class="my-5"><i class="fa-solid fa-newspaper me-2 text-dark fs-4"></i> Tin hoạt động Bệnh viện</h2>
+<div class="py-4 row mb-3  align-items-stretch">
+    <div class="col-12 col-md-8 col-lg-8 col-xl-8 py-2">
+        <div class="position-relative" style="border-radius: 10px;">
+            <a  href="/Blog/@(functions.ConverLink(Model[0].Title+' '+Model[0].Blogid))" >
+                <img src="@Model[0].Image" style="aspect-ratio: 12 / 5.5;object-fit: cover;display: block;" class="card-img-top" alt="..." onerror="this.onerror=null; this.src='https://bachmai.gov.vn/assets/images/default-image.png';">
+            </a>
+            <div class="card-body position-absolute bottom-0 start-0  w-100" style="background: linear-gradient(to bottom, rgba(0, 128, 255, 0) 0%, rgba(31, 135, 79, 1) 100%);border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;">
+                <a class="nav-link text-white p-0 pt-2" href="/Blog/@(functions.ConverLink(Model[0].Title+' '+Model[0].Blogid))">
+                    <h5 class="card-title fw-bold text-nowrap text-truncate ">@Model[0].Title</h5>
+                </a>
+                <p class="mb-0 text-white fs-6">@Model[0].Createddate?.ToString("dd/MM/yyyy")</p>
+            </div>
+        </div>
+    </div>
+    @foreach (var i in Model.Skip(1)){
+        <div class="col-12 col-md-4 col-lg-4 col-xl-4 py-2">
+            <div class="h-100" style="background: #eeeeeeee;border-radius: 10px;">
+                <a  href="/Blog/@(functions.ConverLink(i.Title+' '+i.Blogid))" >
+                    <img src="@i.Image" style="aspect-ratio: 12 / 5.5;object-fit: cover;display: block;border-top-left-radius: 10px; border-top-right-radius: 10px;" class="card-img-top" alt="..." onerror="this.onerror=null; this.src='https://bachmai.gov.vn/assets/images/default-image.png';">
+                    @* <b style="left: 4px; top: 4px;" class="position-absolute badge bg-secondary">Tập
+                        {{$i2->Blog->tblepisodes->count()}}/{{$i2->Blog->expectedepisodes}}</b> *@
+                </a>
+                <div class="card-body py-5"  >
+                    <a class="nav-link text-dark p-0" href="/Blog/@(functions.ConverLink(i.Title+' '+i.Blogid))">
+                        <h5 class="card-title fw-bold text-nowrap text-truncate">@i.Title</h5>
+                    </a>
+                    <p class="fs-6">@i.Createddate?.ToString("dd/MM/yyyy")</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
